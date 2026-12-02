@@ -1218,6 +1218,78 @@
       .project-card { padding: 1.25rem; border-radius: 18px; }
     }
     .project-card.featured { border-color: rgba(0, 245, 160, 0.24); }
+    .project-card.flagship-wide {
+      grid-column: 1 / -1;
+      background: linear-gradient(145deg, rgba(0, 245, 160, 0.065), rgba(14, 21, 37, 0.86) 45%, rgba(0, 217, 245, 0.05));
+      border-color: rgba(0, 245, 160, 0.42);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.42), 0 0 36px rgba(0, 245, 160, 0.08);
+    }
+    .fintech-rails-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 1024px) {
+      .fintech-rails-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .fintech-rails-grid { grid-template-columns: 1fr; }
+    }
+    .rail-tile {
+      padding: 0.9rem 1rem;
+      border-radius: 14px;
+      background: rgba(6, 8, 13, 0.62);
+      border: 1px solid rgba(0, 245, 160, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .rail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+    .rail-num {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+      color: var(--accent-emerald);
+      text-transform: uppercase;
+    }
+    .rail-metric {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--accent-cyan);
+    }
+    .rail-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .rail-desc {
+      font-size: 0.76rem;
+      line-height: 1.48;
+      color: var(--text-secondary);
+    }
+    .article-card.featured-paper {
+      border-color: rgba(0, 245, 160, 0.36);
+      background: linear-gradient(155deg, rgba(0, 245, 160, 0.06), rgba(14, 21, 37, 0.82));
+    }
+    .skill-group-card.fintech-spotlight {
+      grid-column: 1 / -1;
+      border-color: rgba(0, 245, 160, 0.34);
+      background: linear-gradient(145deg, rgba(0, 245, 160, 0.055), rgba(14, 21, 37, 0.84) 55%, rgba(0, 217, 245, 0.04));
+    }
+    .skill-group-card.fintech-spotlight .skill-bars {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.95rem 1.75rem;
+    }
+    @media (max-width: 768px) {
+      .skill-group-card.fintech-spotlight .skill-bars { grid-template-columns: 1fr; }
+    }
     .project-card:hover {
       transform: translateY(-6px);
       border-color: var(--border-bright);
@@ -2029,10 +2101,11 @@
 
             <p class="hero-subtitle">
               I’m <strong>Shibil Das T P</strong> — a Lead Software Engineer directing a
-              <strong>21-member cross-functional engineering team</strong> and architecting
-              fault-tolerant distributed backends, <strong>RabbitMQ (AMQP)</strong> event buses,
-              <strong>KrakenD</strong> API gateways, and mission-critical FinTech pipelines processing
-              <strong>₹1–3 Cr/month</strong> with zero payment leakage.
+              <strong>21-member cross-functional engineering team</strong> and specializing in
+              <strong>Payments &amp; FinTech Infrastructure</strong>, fault-tolerant distributed backends,
+              <strong>RabbitMQ (AMQP)</strong> event buses, and <strong>KrakenD</strong> API gateways—processing
+              <strong>₹1–3 Cr/month</strong> in production with zero payment leakage and engineering all
+              <strong>4 core financial rails</strong> from first principles.
             </p>
 
             <div class="hero-quote-box">
@@ -2055,6 +2128,9 @@
             </div>
 
             <div class="social-strip">
+              <a href="https://github.com/shibildas/fintech" target="_blank" rel="noopener noreferrer" class="social-chip" data-sound="hover" style="border-color: rgba(0, 245, 160, 0.42); color: var(--accent-emerald);">
+                <span>FinTech 4-Rail Stack</span>
+              </a>
               <a href="https://github.com/shibildas" target="_blank" rel="noopener noreferrer" class="social-chip" data-sound="hover">
                 <span>GitHub</span>
               </a>
@@ -2266,14 +2342,87 @@
 
           <div class="filter-pills">
             <button type="button" class="filter-pill active" data-filter="ALL">ALL</button>
-            <button type="button" class="filter-pill" data-filter="DISTRIBUTED">DISTRIBUTED</button>
             <button type="button" class="filter-pill" data-filter="FINTECH">FINTECH</button>
+            <button type="button" class="filter-pill" data-filter="DISTRIBUTED">DISTRIBUTED</button>
             <button type="button" class="filter-pill" data-filter="FULLSTACK">FULLSTACK</button>
           </div>
         </div>
 
         <div class="projects-grid">
-          <!-- Project 1: RelayQueue -->
+          <!-- Project 1: Payments & Fintech Infrastructure Stack (Full-Width Flagship Showcase) -->
+          <article class="project-card featured flagship-wide" data-category="FINTECH" data-sound="hover">
+            <div class="project-top-bar">
+              <span class="project-badge">Flagship FinTech Architecture • 4 Financial Rails</span>
+              <span class="project-metrics">1,270 TPS • p95 1.05ms • 10k Cycles / 14.6ms • 85/85 Tests</span>
+            </div>
+            <h3 class="project-title">Payments &amp; Fintech Infrastructure Stack</h3>
+            <p class="project-subtitle">Zero-Dependency TypeScript Monorepo on Node.js 24 — UPI Switch, Merchant Gateway &amp; PCI Vault, Consumer Risk Engine &amp; RBI Mandates</p>
+            <p class="project-description">
+              Production-grade, zero-external-runtime-dependency TypeScript monorepo implementing all four core rails of modern Indian payments infrastructure from first principles. Engineered around strict integer <code>paise</code> math, an append-only double-entry ledger with SQLite immutability triggers, cryptographic isolation, and 19 applied Fintech DSA modules.
+            </p>
+            <div class="fintech-rails-grid">
+              <div class="rail-tile">
+                <div class="rail-head">
+                  <span class="rail-num">Rail 01</span>
+                  <span class="rail-metric">1,270 TPS • p95 1.05ms</span>
+                </div>
+                <div class="rail-name">UPI Central Switch</div>
+                <div class="rail-desc">6-hop ISO 8583 pay flow, exactly-once debit under concurrency, DEBIT_UNKNOWN CHK probes, 0420 auto-reversals &amp; 6-class 3-way recon.</div>
+              </div>
+              <div class="rail-tile">
+                <div class="rail-head">
+                  <span class="rail-num">Rail 02</span>
+                  <span class="rail-metric">0 PAN Leaks • Smart Router</span>
+                </div>
+                <div class="rail-name">Gateway &amp; PCI Vault</div>
+                <div class="rail-desc">Juspay-style acquirer failover (technical 5xx/timeouts only), isolated AES-256-GCM token vault, signed webhooks (1m–24h backoff) &amp; T+1 payouts.</div>
+              </div>
+              <div class="rail-tile">
+                <div class="rail-head">
+                  <span class="rail-num">Rail 03</span>
+                  <span class="rail-metric">&lt;100ms • Ed25519 Bound</span>
+                </div>
+                <div class="rail-name">Consumer App &amp; Risk</div>
+                <div class="rail-desc">Ed25519 device binding, 24h takeover cooling cap, Honest Pending UX, 7-rule Real-Time Risk Engine with Shadow Mode diffing &amp; safe AST rules.</div>
+              </div>
+              <div class="rail-tile">
+                <div class="rail-head">
+                  <span class="rail-num">Rail 04</span>
+                  <span class="rail-metric">10k Cycles in 14.6ms</span>
+                </div>
+                <div class="rail-name">RBI Mandates &amp; Core</div>
+                <div class="rail-desc">UPI AutoPay &amp; e-NACH mandates, 24h pre-debit notice gate, kill-safe execution_key runner (0 duplicates), Day 1/3/7 dunning &amp; 19 Fintech DSA modules.</div>
+              </div>
+            </div>
+            <div class="project-footer">
+              <div class="tech-tags">
+                <span class="tech-tag">Node.js 24</span>
+                <span class="tech-tag">TypeScript</span>
+                <span class="tech-tag">node:sqlite</span>
+                <span class="tech-tag">ISO 8583</span>
+                <span class="tech-tag">Double-Entry Ledger</span>
+                <span class="tech-tag">AES-256-GCM PCI Vault</span>
+                <span class="tech-tag">Ed25519</span>
+                <span class="tech-tag">19 Fintech DSA Modules</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+                <a href="https://github.com/shibildas/fintech" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span>Explore Fintech Repo</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
+                <a href="https://medium.com/@shibildas/inside-modern-payments-infrastructure-building-all-4-financial-rails-from-first-principles-070c43223de8" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span>Read Architecture Essay</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: RelayQueue -->
           <article class="project-card featured" data-category="DISTRIBUTED" data-sound="hover">
             <div class="project-top-bar">
               <span class="project-badge">Flagship Open-Source System</span>
@@ -2424,7 +2573,7 @@
               Published <span class="gradient-text">Engineering Papers</span>
             </h2>
             <p class="section-desc">
-              Deep-dive technical guides on concurrency control, network communication protocols, and KrakenD API Gateways.
+              Deep-dive technical guides on payments infrastructure, microservices patterns (Saga, CQRS, API Composition), deployment strategies, concurrency, and API gateways.
             </p>
           </div>
 
@@ -2437,6 +2586,150 @@
         </div>
 
         <div class="articles-grid">
+          <a href="https://medium.com/@shibildas/inside-modern-payments-infrastructure-building-all-4-financial-rails-from-first-principles-070c43223de8" target="_blank" rel="noopener noreferrer" class="article-card featured-paper" data-sound="hover">
+            <div class="article-meta">
+              <span class="article-cat">FinTech &amp; Payments Architecture</span>
+              <span class="article-time">10 min read</span>
+            </div>
+            <h3 class="article-title">Inside Modern Payments Infrastructure: Building All 4 Financial Rails From First Principles</h3>
+            <p class="article-summary">
+              Guaranteeing zero-sum double-entry ledger invariants when networks drop, acquirers crash, fraudsters probe, and billing workers get SIGKILLed mid-flight across UPI Switch, Merchant Gateway, Consumer Risk Engine, and RBI Mandates.
+            </p>
+            <div class="article-topics">
+              <span class="topic-pill">Payments</span>
+              <span class="topic-pill">Double-Entry Ledger</span>
+              <span class="topic-pill">ISO 8583</span>
+              <span class="topic-pill">PCI Vault</span>
+              <span class="topic-pill">FinTech</span>
+            </div>
+            <div class="article-cta">
+              <span>Read Technical Guide on Medium</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </div>
+          </a>
+
+          <a href="https://medium.com/@shibildas/api-composition-explained-how-microservices-fake-an-sql-join-and-when-it-breaks-60a12387e239" target="_blank" rel="noopener noreferrer" class="article-card" data-sound="hover">
+            <div class="article-meta">
+              <span class="article-cat">Microservices &amp; API Design</span>
+              <span class="article-time">6 min read</span>
+            </div>
+            <h3 class="article-title">API Composition Explained: How Microservices Fake an SQL Join (And When It Breaks)</h3>
+            <p class="article-summary">
+              How a single incoming request fans out across independent microservice databases and merges payloads in memory to fake an SQL join—and where latency amplification, partial failures, and the N+1 trap break down at scale.
+            </p>
+            <div class="article-topics">
+              <span class="topic-pill">API Composition</span>
+              <span class="topic-pill">Microservices</span>
+              <span class="topic-pill">Fan-Out</span>
+              <span class="topic-pill">BFF Pattern</span>
+              <span class="topic-pill">System Design</span>
+            </div>
+            <div class="article-cta">
+              <span>Read Technical Guide on Medium</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </div>
+          </a>
+
+          <a href="https://medium.com/@shibildas/the-saga-pattern-explained-how-microservices-survive-distributed-failures-5d9fd1138f93" target="_blank" rel="noopener noreferrer" class="article-card" data-sound="hover">
+            <div class="article-meta">
+              <span class="article-cat">Distributed Transactions</span>
+              <span class="article-time">6 min read</span>
+            </div>
+            <h3 class="article-title">The Saga Pattern Explained: How Microservices Survive Distributed Failures</h3>
+            <p class="article-summary">
+              Moving to database-per-service quietly deletes your ACID ROLLBACK button. Explores how choreography and orchestration Sagas balance forward steps with backward compensating transactions to survive distributed failures without corrupting data.
+            </p>
+            <div class="article-topics">
+              <span class="topic-pill">Saga Pattern</span>
+              <span class="topic-pill">Distributed Systems</span>
+              <span class="topic-pill">Compensating Actions</span>
+              <span class="topic-pill">Microservices</span>
+              <span class="topic-pill">Resilience</span>
+            </div>
+            <div class="article-cta">
+              <span>Read Technical Guide on Medium</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </div>
+          </a>
+
+          <a href="https://medium.com/@shibildas/cqrs-explained-from-first-principles-how-a-sales-dashboard-goes-from-11-seconds-to-3-milliseconds-42ae2f39f4ae" target="_blank" rel="noopener noreferrer" class="article-card" data-sound="hover">
+            <div class="article-meta">
+              <span class="article-cat">Data Architecture &amp; Scaling</span>
+              <span class="article-time">9 min read</span>
+            </div>
+            <h3 class="article-title">CQRS Explained From First Principles: How a Sales Dashboard Goes From 11 Seconds to 3 Milliseconds</h3>
+            <p class="article-summary">
+              Why high-traffic systems separate write paths from read projections—eliminating lock contention and heavy analytical joins during 20x traffic spikes without hype, jargon, or unnecessary microservices.
+            </p>
+            <div class="article-topics">
+              <span class="topic-pill">CQRS</span>
+              <span class="topic-pill">Read Projections</span>
+              <span class="topic-pill">Query Optimization</span>
+              <span class="topic-pill">Distributed Systems</span>
+              <span class="topic-pill">Backend</span>
+            </div>
+            <div class="article-cta">
+              <span>Read Technical Guide on Medium</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </div>
+          </a>
+
+          <a href="https://medium.com/@shibildas/6-software-deployment-strategies-every-engineer-should-know-45f3048d98fc" target="_blank" rel="noopener noreferrer" class="article-card" data-sound="hover">
+            <div class="article-meta">
+              <span class="article-cat">Release Engineering &amp; DevOps</span>
+              <span class="article-time">8 min read</span>
+            </div>
+            <h3 class="article-title">6 Software Deployment Strategies Every Engineer Should Know</h3>
+            <p class="article-summary">
+              Six ways to route live production traffic when shipping a new release—comparing Recreate, Rolling, Blue-Green, Canary, Shadow, and A/B Testing strategies across blast radius, rollback speed, and operational risk.
+            </p>
+            <div class="article-topics">
+              <span class="topic-pill">Blue-Green</span>
+              <span class="topic-pill">Canary Releases</span>
+              <span class="topic-pill">Rolling Deploy</span>
+              <span class="topic-pill">Shadow Traffic</span>
+              <span class="topic-pill">DevOps</span>
+            </div>
+            <div class="article-cta">
+              <span>Read Technical Guide on Medium</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </div>
+          </a>
+
+          <a href="https://medium.com/@shibildas/8-unwritten-laws-of-clean-rest-api-design-fda9b06b26d6" target="_blank" rel="noopener noreferrer" class="article-card" data-sound="hover">
+            <div class="article-meta">
+              <span class="article-cat">API Design &amp; Engineering Standards</span>
+              <span class="article-time">5 min read</span>
+            </div>
+            <h3 class="article-title">8 Unwritten Laws of Clean REST API Design</h3>
+            <p class="article-summary">
+              How to design intuitive, predictable REST APIs that developers can use without fighting documentation—covering resource naming, HTTP semantics, status codes, versioning, and enforcing consistency with an AI review skill.
+            </p>
+            <div class="article-topics">
+              <span class="topic-pill">REST API</span>
+              <span class="topic-pill">API Design</span>
+              <span class="topic-pill">HTTP Semantics</span>
+              <span class="topic-pill">Versioning</span>
+              <span class="topic-pill">Best Practices</span>
+            </div>
+            <div class="article-cta">
+              <span>Read Technical Guide on Medium</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </div>
+          </a>
+
           <a href="https://medium.com/@shibildas/concurrency-made-easy-a-system-design-guide-93c7b02f88b9" target="_blank" rel="noopener noreferrer" class="article-card" data-sound="hover">
             <div class="article-meta">
               <span class="article-cat">System Design &amp; Concurrency</span>
@@ -2680,6 +2973,42 @@
         </div>
 
         <div class="skills-grid">
+          <div class="skill-group-card fintech-spotlight" data-sound="hover">
+            <div class="skill-group-header">
+              <div>
+                <h3 class="group-title">Payments &amp; FinTech Infrastructure</h3>
+                <p class="group-subtitle">First-principles financial rails, zero-sum ledgers &amp; high-volume reconciliation</p>
+              </div>
+              <span class="group-badge">Flagship Domain • 6 Core Areas</span>
+            </div>
+            <div class="skill-bars">
+              <div class="skill-item">
+                <div class="skill-info"><span>Double-Entry Ledgers, Integer Paise Math &amp; T+1 Settlement</span><div class="skill-meta"><span class="skill-tag">Zero-Sum</span><span class="skill-pct">97%</span></div></div>
+                <div class="skill-track"><div class="skill-fill" style="width:97%"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-info"><span>UPI Central Switch, ISO 8583 &amp; 3-Way Reconciliation</span><div class="skill-meta"><span class="skill-tag">1,270 TPS</span><span class="skill-pct">95%</span></div></div>
+                <div class="skill-track"><div class="skill-fill" style="width:95%"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-info"><span>Payment Gateways, Smart Acquirer Routing &amp; AES-256-GCM PCI Vault</span><div class="skill-meta"><span class="skill-tag">0 PAN Leaks</span><span class="skill-pct">96%</span></div></div>
+                <div class="skill-track"><div class="skill-fill" style="width:96%"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-info"><span>Real-Time Risk Engines, Ed25519 Device Binding &amp; AST Rules</span><div class="skill-meta"><span class="skill-tag">&lt;100ms</span><span class="skill-pct">94%</span></div></div>
+                <div class="skill-track"><div class="skill-fill" style="width:94%"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-info"><span>RBI Mandates (UPI AutoPay, e-NACH), Proration &amp; Dunning</span><div class="skill-meta"><span class="skill-tag">Kill-Safe</span><span class="skill-pct">95%</span></div></div>
+                <div class="skill-track"><div class="skill-fill" style="width:95%"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-info"><span>Production Gateways (HDFC SmartGateway, Razorpay, PayPal)</span><div class="skill-meta"><span class="skill-tag">₹1–3 Cr/mo</span><span class="skill-pct">96%</span></div></div>
+                <div class="skill-track"><div class="skill-fill" style="width:96%"></div></div>
+              </div>
+            </div>
+          </div>
+
           <div class="skill-group-card" data-sound="hover">
             <div class="skill-group-header">
               <div>
@@ -3280,17 +3609,24 @@
             break;
           case 'projects':
             lines = [
-              '1. RelayQueue -> High-Throughput Event Relay & Webhook Gateway (github.com/shibildas/RelayQueue)',
-              '2. Distributed AMQP Bus -> RabbitMQ consumer microservices & task orchestration',
-              '3. HDFC SmartGateway Engine -> Automated payment & ~1,000 monthly invoices engine',
-              '4. Reviewer Evaluation Platform -> PostGraphile GraphQL & React grading platform',
+              '1. Payments & Fintech Stack -> 4-Rail UPI Switch, Gateway & PCI Vault, Risk & Mandates (github.com/shibildas/fintech)',
+              '2. RelayQueue -> High-Throughput Event Relay & Webhook Gateway (github.com/shibildas/RelayQueue)',
+              '3. Distributed AMQP Bus -> RabbitMQ consumer microservices & task orchestration',
+              '4. HDFC SmartGateway Engine -> Automated payment & ~1,000 monthly invoices engine',
+              '5. Reviewer Evaluation Platform -> PostGraphile GraphQL & React grading platform',
             ];
             break;
           case 'papers':
             lines = [
-              '1. Concurrency Made Easy: A System Design Guide (Medium)',
-              '2. The Internet’s Secret Languages: Exploring Communication Protocols (Medium)',
-              '3. Streamlining Microservices with KrakenD: The Power of API Gateways (Medium)',
+              '1. Inside Modern Payments Infrastructure: Building All 4 Financial Rails From First Principles (Medium)',
+              '2. API Composition Explained: How Microservices Fake an SQL Join (And When It Breaks) (Medium)',
+              '3. The Saga Pattern Explained: How Microservices Survive Distributed Failures (Medium)',
+              '4. CQRS Explained From First Principles: Sales Dashboard From 11s to 3ms (Medium)',
+              '5. 6 Software Deployment Strategies Every Engineer Should Know (Medium)',
+              '6. 8 Unwritten Laws of Clean REST API Design (Medium)',
+              '7. Concurrency Made Easy: A System Design Guide (Medium)',
+              '8. The Internet’s Secret Languages: Exploring Communication Protocols (Medium)',
+              '9. Streamlining Microservices with KrakenD: The Power of API Gateways (Medium)',
             ];
             break;
           case 'contact':
