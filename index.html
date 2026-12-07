@@ -1,3677 +1,465 @@
 <!doctype html>
-<html lang="en" class="dark-mode">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>Shibil Das — Lead Software Engineer &amp; Systems Architect</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Award-winning portfolio of Shibil Das T P, Lead Software Engineer directing a 21-member engineering team and architecting high-scale distributed systems, RabbitMQ (AMQP) event buses, KrakenD API gateways, and FinTech infrastructure.">
-  <meta name="keywords" content="Shibil Das, Lead Software Engineer, Distributed Systems, RabbitMQ, TypeScript, Node.js, React, Angular, System Design, Microservices, KrakenD">
-  <meta name="author" content="Shibil Das T P">
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Shibil Das T P — Lead Software Engineer &amp; Systems Architect">
-  <meta property="og:description" content="Engineering systems that scale. Directing 21 engineers &amp; architecting fault-tolerant distributed backends, RabbitMQ event buses, and ₹1–3 Cr/mo FinTech pipelines.">
-  <meta property="og:image" content="shibil-das.jpg">
-
-  <!-- App Icon & Favicon -->
-  <link rel="icon" type="image/png" href="app-icon.png">
-  <link rel="apple-touch-icon" href="app-icon.png">
-
-  <!-- Premium Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <style>
-    /* ==========================================================================
-       SHIBIL DAS — BESPOKE AWARD-WINNING DESIGN SYSTEM & FULL RESPONSIVE UI
-       ========================================================================== */
-    :root {
-      --bg-deep: #06080d;
-      --bg-surface: #0c1017;
-      --bg-surface-elevated: #121824;
-      --bg-glass: rgba(12, 16, 23, 0.78);
-      --bg-glass-card: rgba(18, 24, 36, 0.65);
-      --bg-glass-card-hover: rgba(24, 32, 48, 0.88);
-
-      --accent-emerald: #00f5a0;
-      --accent-cyan: #00d9f5;
-      --accent-indigo: #6366f1;
-      --accent-purple: #a855f7;
-      --accent-amber: #f59e0b;
-      --accent-rose: #f43f5e;
-
-      --grad-aurora: linear-gradient(135deg, #00f5a0 0%, #00d9f5 50%, #6366f1 100%);
-      --grad-cyber: linear-gradient(135deg, #00d9f5 0%, #6366f1 100%);
-      --grad-emerald: linear-gradient(135deg, #00f5a0 0%, #00b874 100%);
-
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
-      --text-dim: #475569;
-
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-bright: rgba(0, 245, 160, 0.35);
-      --shadow-neon: 0 0 35px rgba(0, 245, 160, 0.15);
-      --shadow-card: 0 20px 45px -15px rgba(0, 0, 0, 0.6);
-      --shadow-card-hover: 0 30px 60px -20px rgba(0, 245, 160, 0.22);
-
-      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      --font-display: 'Space Grotesk', system-ui, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-
-      --transition-smooth: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-      --transition-fast: all 0.2s ease-out;
-      --transition-bounce: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-size: 16px;
-      background-color: var(--bg-deep);
-      color: var(--text-primary);
-      font-family: var(--font-body);
-      text-rendering: optimizeLegibility;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    body {
-      min-height: 100vh;
-      overflow-x: clip;
-      position: relative;
-      background-color: var(--bg-deep);
-      color: var(--text-primary);
-      line-height: 1.6;
-    }
-
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: var(--bg-deep); }
-    ::-webkit-scrollbar-thumb {
-      background: #1e293b;
-      border-radius: 4px;
-      border: 2px solid var(--bg-deep);
-    }
-    ::-webkit-scrollbar-thumb:hover { background: var(--accent-emerald); }
-
-    ::selection {
-      background: var(--accent-emerald);
-      color: #06080d;
-    }
-
-    h1, h2, h3, h4, h5, h6 {
-      font-family: var(--font-display);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-    }
-
-    a { color: inherit; text-decoration: none; }
-    button {
-      border: none;
-      background: none;
-      font-family: inherit;
-      cursor: pointer;
-      outline: none;
-    }
-
-    .gradient-text {
-      background: var(--grad-aurora);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 0 1.25rem;
-    }
-    @media (max-width: 480px) {
-      .container { padding: 0 1rem; }
-    }
-    @media (min-width: 768px) {
-      .container { padding: 0 2.5rem; }
-    }
-
-    .section {
-      position: relative;
-      padding: 6.25rem 0;
-      z-index: 2;
-    }
-    @media (max-width: 768px) {
-      .section { padding: 4.25rem 0; }
-    }
-    @media (max-width: 480px) {
-      .section { padding: 3.25rem 0; }
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.35rem 0.85rem;
-      border-radius: 9999px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      font-family: var(--font-mono);
-      background: rgba(0, 245, 160, 0.08);
-      color: var(--accent-emerald);
-      border: 1px solid rgba(0, 245, 160, 0.25);
-      box-shadow: 0 0 15px rgba(0, 245, 160, 0.08);
-    }
-    .badge.badge-indigo {
-      background: rgba(99, 102, 241, 0.1);
-      color: #818cf8;
-      border-color: rgba(99, 102, 241, 0.3);
-    }
-    .badge.badge-cyan {
-      background: rgba(0, 217, 245, 0.1);
-      color: var(--accent-cyan);
-      border-color: rgba(0, 217, 245, 0.3);
-    }
-
-    @keyframes pulse-slow {
-      0% { transform: scale(1) translateY(0); opacity: 0.5; }
-      100% { transform: scale(1.15) translateY(30px); opacity: 0.85; }
-    }
-    @keyframes float-slow {
-      0% { transform: translateY(0) rotate(0deg); }
-      100% { transform: translateY(-18px) rotate(2deg); }
-    }
-    @keyframes pulse-ring {
-      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 245, 160, 0.7); }
-      70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(0, 245, 160, 0); }
-      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 245, 160, 0); }
-    }
-
-    /* Background Canvas, Spotlight & Ambient Orbs */
-    .network-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.85;
-    }
-
-    .cursor-spotlight {
-      position: fixed;
-      width: 560px;
-      height: 560px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(0, 245, 160, 0.07) 0%, rgba(0, 217, 245, 0.03) 38%, transparent 70%);
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      z-index: 1;
-      transition: width 0.2s, height 0.2s;
-    }
-    @media (max-width: 768px) {
-      .cursor-spotlight { display: none; }
-    }
-
-    .ambient-orb {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(110px);
-      pointer-events: none;
-      z-index: 0;
-      animation: pulse-slow 12s ease-in-out infinite alternate;
-    }
-    .ambient-orb.orb-emerald {
-      top: -120px;
-      right: -100px;
-      width: 480px;
-      height: 480px;
-      background: rgba(0, 245, 160, 0.09);
-    }
-    .ambient-orb.orb-indigo {
-      bottom: -140px;
-      left: -120px;
-      width: 520px;
-      height: 520px;
-      background: rgba(99, 102, 241, 0.11);
-      animation-delay: -5s;
-    }
-    @media (max-width: 640px) {
-      .ambient-orb.orb-emerald { width: 280px; height: 280px; }
-      .ambient-orb.orb-indigo { width: 300px; height: 300px; }
-    }
-
-    /* ==========================================================================
-       STICKY GLASS NAVIGATION & CALL CTA BUTTON
-       ========================================================================== */
-    .site-header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 50;
-      padding: 1.1rem 0;
-      transition: var(--transition-smooth);
-    }
-    .site-header.is-scrolled {
-      padding: 0.7rem 0;
-      background: rgba(6, 8, 13, 0.86);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border-subtle);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-    }
-    @media (max-width: 640px) {
-      .site-header { padding: 0.75rem 0; }
-    }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      min-width: 0;
-    }
-    .brand .brand-mark {
-      position: relative;
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      display: grid;
-      place-items: center;
-      background: transparent;
-      box-shadow: 0 4px 16px rgba(30, 144, 255, 0.35);
-      flex-shrink: 0;
-    }
-    .brand .brand-icon-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 10px;
-      display: block;
-    }
-    .brand .brand-dot {
-      position: absolute;
-      top: -3px;
-      right: -3px;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--accent-emerald);
-      border: 2px solid var(--bg-deep);
-    }
-    .brand .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
-    .brand .brand-name {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 0.92rem;
-      letter-spacing: 0.05em;
-      white-space: nowrap;
-    }
-    .brand .brand-role {
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      color: var(--accent-emerald);
-      letter-spacing: 0.08em;
-      white-space: nowrap;
-    }
-    @media (max-width: 420px) {
-      .brand .brand-role { display: none; }
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 0.2rem;
-      padding: 0.3rem;
-      border-radius: 999px;
-      background: rgba(18, 24, 36, 0.65);
-      border: 1px solid var(--border-subtle);
-      backdrop-filter: blur(12px);
-    }
-    .nav-links a {
-      padding: 0.42rem 0.82rem;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      transition: var(--transition-fast);
-      white-space: nowrap;
-    }
-    .nav-links a:hover {
-      color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.06);
-    }
-    .nav-links .mobile-call-cta { display: none; }
-
-    @media (max-width: 1060px) {
-      .nav-links {
-        position: fixed;
-        top: 66px;
-        left: 1rem;
-        right: 1rem;
-        flex-direction: column;
-        border-radius: 18px;
-        padding: 1rem;
-        background: rgba(10, 14, 21, 0.97);
-        border: 1px solid var(--border-bright);
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
-        transform: translateY(-16px);
-        opacity: 0;
-        pointer-events: none;
-        transition: var(--transition-smooth);
-        max-height: calc(100vh - 86px);
-        overflow-y: auto;
-      }
-      .nav-links.mobile-open {
-        transform: translateY(0);
-        opacity: 1;
-        pointer-events: auto;
-      }
-      .nav-links a {
-        width: 100%;
-        text-align: center;
-        padding: 0.75rem;
-        font-size: 0.9rem;
-      }
-      .nav-links .mobile-call-cta {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.55rem;
-        margin-top: 0.45rem;
-        padding: 0.8rem 1rem;
-        border-radius: 12px;
-        font-weight: 700;
-        color: #06080d;
-        background: var(--grad-emerald);
-        box-shadow: 0 0 22px rgba(0, 245, 160, 0.3);
-      }
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-shrink: 0;
-    }
-
-    .action-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.44rem 0.8rem;
-      border-radius: 999px;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--text-secondary);
-      background: rgba(18, 24, 36, 0.75);
-      border: 1px solid var(--border-subtle);
-      transition: var(--transition-fast);
-    }
-    .action-pill:hover,
-    .action-pill.active {
-      color: var(--accent-emerald);
-      border-color: var(--border-bright);
-      box-shadow: 0 0 18px rgba(0, 245, 160, 0.14);
-    }
-    .action-pill .cli-prompt {
-      color: var(--accent-emerald);
-      font-weight: 700;
-    }
-    .action-pill .kbd-hint {
-      padding: 0.1rem 0.35rem;
-      border-radius: 4px;
-      font-size: 0.65rem;
-      background: rgba(255, 255, 255, 0.07);
-      color: var(--text-muted);
-    }
-    @media (max-width: 768px) {
-      .action-pill .kbd-hint { display: none; }
-    }
-    @media (max-width: 540px) {
-      .action-pill { padding: 0.42rem 0.62rem; }
-      .action-pill .action-label { display: none; }
-    }
-
-    .sound-wave {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 11px;
-    }
-    .sound-wave i {
-      display: block;
-      width: 2px;
-      height: 4px;
-      background: currentColor;
-      border-radius: 1px;
-      transition: height 0.2s;
-    }
-    .sound-wave.playing i:nth-child(1) { height: 10px; }
-    .sound-wave.playing i:nth-child(2) { height: 6px; }
-    .sound-wave.playing i:nth-child(3) { height: 11px; }
-
-    .btn-cta-nav.call-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.48rem;
-      padding: 0.48rem 1.05rem;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #06080d;
-      background: var(--grad-emerald);
-      box-shadow: 0 0 22px rgba(0, 245, 160, 0.3);
-      transition: var(--transition-fast);
-      white-space: nowrap;
-    }
-    .btn-cta-nav.call-btn .call-icon-pulse {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .btn-cta-nav.call-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 0 30px rgba(0, 245, 160, 0.52);
-    }
-    @media (max-width: 480px) {
-      .btn-cta-nav.call-btn { padding: 0.46rem 0.72rem; }
-      .btn-cta-nav.call-btn .call-text { display: none; }
-    }
-
-    .mobile-toggle {
-      display: none;
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-glass-card);
-      place-items: center;
-      flex-shrink: 0;
-    }
-    @media (max-width: 1060px) {
-      .mobile-toggle { display: grid; }
-    }
-    .mobile-toggle span {
-      position: relative;
-      width: 18px;
-      height: 2px;
-      background: var(--text-primary);
-      transition: var(--transition-fast);
-    }
-    .mobile-toggle span::before,
-    .mobile-toggle span::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      width: 18px;
-      height: 2px;
-      background: var(--text-primary);
-      transition: var(--transition-fast);
-    }
-    .mobile-toggle span::before { top: -5px; }
-    .mobile-toggle span::after { top: 5px; }
-    .mobile-toggle span.open { background: transparent; }
-    .mobile-toggle span.open::before { top: 0; transform: rotate(45deg); }
-    .mobile-toggle span.open::after { top: 0; transform: rotate(-45deg); }
-
-    /* ==========================================================================
-       HERO SECTION & HOLOGRAPHIC PORTRAIT STAGE
-       ========================================================================== */
-    .hero-section {
-      position: relative;
-      padding: 9rem 0 4.5rem;
-      z-index: 2;
-    }
-    @media (max-width: 992px) {
-      .hero-section { padding: 7.5rem 0 3.5rem; }
-    }
-    @media (max-width: 560px) {
-      .hero-section { padding: 6.2rem 0 2.75rem; }
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.16fr 0.84fr;
-      gap: 3.25rem;
-      align-items: center;
-    }
-    @media (max-width: 992px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 2.75rem;
-      }
-    }
-
-    .status-banner {
-      display: inline-flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      padding: 0.42rem 0.9rem;
-      border-radius: 999px;
-      background: rgba(18, 24, 36, 0.78);
-      border: 1px solid rgba(0, 245, 160, 0.28);
-      font-size: 0.76rem;
-      margin-bottom: 1.35rem;
-      max-width: 100%;
-    }
-    @media (max-width: 560px) {
-      .status-banner {
-        border-radius: 14px;
-        padding: 0.5rem 0.75rem;
-        font-size: 0.72rem;
-      }
-      .status-banner .status-divider { display: none; }
-    }
-    .status-banner .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-emerald);
-      animation: pulse-ring 2s infinite;
-      flex-shrink: 0;
-    }
-    .status-banner .status-text {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-    .status-banner .status-divider { color: var(--text-dim); }
-    .status-banner .status-highlight {
-      font-family: var(--font-mono);
-      color: var(--accent-emerald);
-      font-size: 0.72rem;
-    }
-
-    .hero-title {
-      font-size: clamp(2.15rem, 5vw, 4.35rem);
-      line-height: 1.07;
-      margin-bottom: 1.25rem;
-      letter-spacing: -0.03em;
-    }
-    .hero-title span { display: block; }
-
-    .hero-subtitle {
-      font-size: clamp(0.95rem, 1.5vw, 1.08rem);
-      color: var(--text-secondary);
-      max-width: 620px;
-      margin-bottom: 1.4rem;
-    }
-    .hero-subtitle strong {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    .hero-quote-box {
-      display: flex;
-      gap: 0.85rem;
-      padding: 0.9rem 1.15rem;
-      border-radius: 14px;
-      background: rgba(18, 24, 36, 0.6);
-      border: 1px solid var(--border-subtle);
-      margin-bottom: 1.75rem;
-      max-width: 610px;
-    }
-    .hero-quote-box .quote-bar {
-      width: 4px;
-      border-radius: 4px;
-      background: var(--grad-aurora);
-      flex-shrink: 0;
-    }
-    .hero-quote-box p {
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-      font-style: italic;
-    }
-
-    .hero-cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-      margin-bottom: 1.85rem;
-    }
-    @media (max-width: 560px) {
-      .hero-cta-row { flex-direction: column; }
-      .hero-cta-row .btn-primary,
-      .hero-cta-row .btn-secondary {
-        width: 100%;
-        justify-content: center;
-      }
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      padding: 0.88rem 1.55rem;
-      border-radius: 14px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: #06080d;
-      background: var(--grad-aurora);
-      box-shadow: 0 12px 30px -8px rgba(0, 245, 160, 0.45);
-      transition: var(--transition-smooth);
-    }
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 18px 38px -8px rgba(0, 245, 160, 0.65);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      padding: 0.88rem 1.4rem;
-      border-radius: 14px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      color: var(--text-primary);
-      background: rgba(18, 24, 36, 0.82);
-      border: 1px solid var(--border-subtle);
-      transition: var(--transition-smooth);
-    }
-    .btn-secondary .mono-accent {
-      font-family: var(--font-mono);
-      color: var(--accent-emerald);
-      font-weight: 700;
-    }
-    .btn-secondary:hover {
-      border-color: var(--border-bright);
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-neon);
-    }
-
-    .social-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-    }
-    .social-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.46rem 0.85rem;
-      border-radius: 10px;
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      background: rgba(18, 24, 36, 0.55);
-      border: 1px solid var(--border-subtle);
-      transition: var(--transition-fast);
-    }
-    .social-chip:hover {
-      color: var(--accent-emerald);
-      border-color: rgba(0, 245, 160, 0.35);
-      transform: translateY(-2px);
-    }
-
-    /* Portrait Stage */
-    .hero-visual {
-      display: flex;
-      justify-content: center;
-      width: 100%;
-    }
-    .portrait-stage {
-      position: relative;
-      width: 100%;
-      max-width: 410px;
-      margin: 0 auto;
-    }
-    @media (max-width: 640px) {
-      .portrait-stage { max-width: 340px; }
-    }
-
-    .orbital-ring {
-      position: absolute;
-      inset: -18px;
-      border-radius: 34px;
-      border: 1px dashed rgba(0, 245, 160, 0.22);
-      pointer-events: none;
-    }
-    .orbital-ring.ring-inner {
-      inset: -9px;
-      border-style: solid;
-      border-color: rgba(0, 217, 245, 0.14);
-    }
-    @media (max-width: 560px) {
-      .orbital-ring { inset: -8px; border-radius: 28px; }
-    }
-
-    .floating-chip {
-      position: absolute;
-      z-index: 4;
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 0.5rem 0.8rem;
-      border-radius: 14px;
-      background: rgba(12, 16, 23, 0.92);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.55);
-      animation: float-slow 5s ease-in-out infinite alternate;
-    }
-    .floating-chip .chip-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-      font-size: 0.9rem;
-      background: rgba(0, 245, 160, 0.12);
-      flex-shrink: 0;
-    }
-    .floating-chip .chip-title {
-      font-family: var(--font-display);
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-    .floating-chip .chip-sub {
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      color: var(--text-secondary);
-    }
-    .floating-chip.chip-top-left { top: 16px; left: -18px; }
-    .floating-chip.chip-top-right { top: 68px; right: -18px; animation-delay: -2s; }
-    .floating-chip.chip-bottom-left { bottom: 105px; left: -18px; animation-delay: -3.5s; }
-    @media (max-width: 640px) {
-      .floating-chip { display: none; }
-    }
-
-    .portrait-card {
-      position: relative;
-      border-radius: 24px;
-      overflow: hidden;
-      background: linear-gradient(180deg, rgba(18, 24, 36, 0.9), rgba(8, 12, 18, 0.98));
-      border: 1px solid rgba(0, 245, 160, 0.32);
-      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.75), 0 0 40px rgba(0, 245, 160, 0.14);
-      transition: var(--transition-smooth);
-    }
-    .portrait-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--accent-emerald);
-      box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.85), 0 0 55px rgba(0, 245, 160, 0.25);
-    }
-    .portrait-card:hover .portrait-img {
-      transform: scale(1.035);
-    }
-
-    .portrait-image-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 4.3;
-      overflow: hidden;
-      background: #141821;
-    }
-    .portrait-image-wrap .portrait-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .portrait-image-wrap .portrait-vignette {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to bottom, rgba(6, 8, 13, 0) 55%, rgba(6, 8, 13, 0.92) 96%, rgba(6, 8, 13, 1) 100%);
-    }
-
-    .portrait-caption {
-      padding: 1.1rem 1.25rem 1.25rem;
-      position: relative;
-      z-index: 2;
-    }
-    .portrait-caption .caption-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 0.6rem;
-      margin-bottom: 0.6rem;
-    }
-    .portrait-caption .caption-name {
-      font-size: 1.15rem;
-      font-weight: 700;
-    }
-    .portrait-caption .caption-role {
-      font-size: 0.75rem;
-      color: var(--accent-cyan);
-      font-family: var(--font-mono);
-    }
-    .portrait-caption .live-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      color: var(--accent-emerald);
-      background: rgba(0, 245, 160, 0.1);
-      border: 1px solid rgba(0, 245, 160, 0.3);
-      flex-shrink: 0;
-    }
-    .portrait-caption .live-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent-emerald);
-    }
-    .portrait-caption .caption-quote {
-      padding-top: 0.55rem;
-      border-top: 1px solid var(--border-subtle);
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--text-secondary);
-    }
-
-    /* KPI Metrics Strip */
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.2rem;
-      margin-top: 3.5rem;
-    }
-    @media (max-width: 992px) {
-      .metrics-grid { grid-template-columns: repeat(2, 1fr); margin-top: 2.75rem; }
-    }
-    @media (max-width: 560px) {
-      .metrics-grid { grid-template-columns: 1fr; gap: 0.95rem; margin-top: 2.25rem; }
-    }
-
-    .metric-card {
-      padding: 1.35rem;
-      border-radius: 18px;
-      background: var(--bg-glass-card);
-      border: 1px solid var(--border-subtle);
-      backdrop-filter: blur(14px);
-      transition: var(--transition-smooth);
-    }
-    .metric-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--border-bright);
-      background: var(--bg-glass-card-hover);
-      box-shadow: var(--shadow-card-hover);
-    }
-    .metric-card .metric-top {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 0.25rem;
-      margin-bottom: 0.35rem;
-    }
-    .metric-card .metric-value {
-      font-family: var(--font-display);
-      font-size: clamp(1.75rem, 2.8vw, 2.1rem);
-      font-weight: 700;
-      background: var(--grad-aurora);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .metric-card .metric-suffix {
-      font-family: var(--font-mono);
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--accent-cyan);
-    }
-    .metric-card .metric-label {
-      font-weight: 700;
-      font-size: 0.94rem;
-      margin-bottom: 0.3rem;
-    }
-    .metric-card .metric-detail {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      line-height: 1.45;
-    }
-
-    /* ==========================================================================
-       SECTION HEADERS
-       ========================================================================== */
-    .section-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1.25rem;
-      margin-bottom: 2.4rem;
-    }
-    @media (max-width: 640px) {
-      .section-header { align-items: stretch; margin-bottom: 1.75rem; }
-    }
-    .section-title {
-      font-size: clamp(1.65rem, 3.4vw, 2.7rem);
-      line-height: 1.15;
-      margin-top: 0.65rem;
-      margin-bottom: 0.5rem;
-    }
-    .section-desc {
-      color: var(--text-secondary);
-      max-width: 640px;
-      font-size: clamp(0.88rem, 1.4vw, 0.98rem);
-    }
-
-    /* ==========================================================================
-       INTERACTIVE ARCHITECTURE PIPELINE SIMULATOR
-       ========================================================================== */
-    .btn-simulate {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.65rem;
-      padding: 0.85rem 1.35rem;
-      border-radius: 14px;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #06080d;
-      background: var(--grad-aurora);
-      box-shadow: 0 0 25px rgba(0, 245, 160, 0.3);
-      transition: var(--transition-smooth);
-    }
-    @media (max-width: 640px) {
-      .btn-simulate { width: 100%; }
-    }
-    .btn-simulate .sim-indicator {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #06080d;
-      flex-shrink: 0;
-    }
-    .btn-simulate.running {
-      background: var(--grad-cyber);
-      color: var(--text-primary);
-    }
-    .btn-simulate.running .sim-indicator {
-      background: var(--accent-emerald);
-      animation: pulse-ring 1s infinite;
-    }
-    .btn-simulate:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 35px rgba(0, 245, 160, 0.5);
-    }
-
-    .simulator-board {
-      padding: 1.65rem;
-      border-radius: 22px;
-      background: rgba(12, 16, 23, 0.85);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-card);
-    }
-    @media (max-width: 640px) {
-      .simulator-board { padding: 1.05rem; border-radius: 18px; }
-    }
-
-    .pipeline-track {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.05rem;
-      margin-bottom: 1.35rem;
-    }
-    @media (max-width: 992px) {
-      .pipeline-track { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 560px) {
-      .pipeline-track { grid-template-columns: 1fr; gap: 0.8rem; }
-    }
-
-    .pipeline-node {
-      position: relative;
-      padding: 1.15rem;
-      border-radius: 16px;
-      background: rgba(18, 24, 36, 0.75);
-      border: 1px solid var(--border-subtle);
-      transition: var(--transition-smooth);
-      overflow: hidden;
-    }
-    .pipeline-node .node-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 0.55rem;
-    }
-    .pipeline-node .node-step {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--accent-emerald);
-      padding: 0.15rem 0.5rem;
-      border-radius: 6px;
-      background: rgba(0, 245, 160, 0.1);
-    }
-    .pipeline-node .node-tech {
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      color: var(--text-muted);
-      text-align: right;
-    }
-    .pipeline-node .node-title {
-      font-size: 0.98rem;
-      margin-bottom: 0.3rem;
-    }
-    .pipeline-node .node-desc {
-      font-size: 0.76rem;
-      color: var(--text-secondary);
-      line-height: 1.45;
-    }
-    .pipeline-node .node-pulse-bar {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
-      background: var(--grad-aurora);
-      transition: width 0.4s ease;
-    }
-    .pipeline-node.is-active {
-      border-color: var(--accent-emerald);
-      box-shadow: 0 0 30px rgba(0, 245, 160, 0.22);
-      transform: translateY(-3px);
-    }
-    .pipeline-node.is-active .node-pulse-bar,
-    .pipeline-node.is-complete .node-pulse-bar {
-      width: 100%;
-    }
-    .pipeline-node.is-complete {
-      border-color: rgba(0, 217, 245, 0.45);
-    }
-
-    .telemetry-console {
-      border-radius: 14px;
-      overflow: hidden;
-      background: #05070b;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      font-family: var(--font-mono);
-    }
-    .telemetry-console .console-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      padding: 0.6rem 0.9rem;
-      background: rgba(255, 255, 255, 0.03);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 0.7rem;
-    }
-    .telemetry-console .console-title {
-      color: var(--text-secondary);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .telemetry-console .console-status {
-      color: var(--accent-emerald);
-      font-weight: 600;
-      flex-shrink: 0;
-    }
-    .telemetry-console .console-body {
-      padding: 0.85rem 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-      max-height: 185px;
-      overflow-y: auto;
-    }
-    .telemetry-console .log-row {
-      font-size: 0.73rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      word-break: break-word;
-    }
-    .telemetry-console .log-time { color: var(--text-muted); }
-    .telemetry-console .log-stage { color: var(--accent-cyan); font-weight: 600; }
-    .telemetry-console .log-row[data-status="ok"] .log-stage { color: var(--accent-emerald); }
-    .telemetry-console .log-msg { color: var(--text-primary); }
-
-    .window-dots {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-    .window-dots span {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #334155;
-    }
-    .window-dots span:nth-child(1) { background: #f43f5e; }
-    .window-dots span:nth-child(2) { background: #f59e0b; }
-    .window-dots span:nth-child(3) { background: #10b981; }
-
-    /* ==========================================================================
-       FLAGSHIP PROJECTS GRID
-       ========================================================================== */
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-    @media (max-width: 560px) {
-      .filter-pills {
-        width: 100%;
-        overflow-x: auto;
-        flex-wrap: nowrap;
-        padding-bottom: 0.25rem;
-      }
-    }
-    .filter-pill {
-      padding: 0.45rem 0.95rem;
-      border-radius: 999px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      background: var(--bg-glass-card);
-      border: 1px solid var(--border-subtle);
-      transition: var(--transition-fast);
-      white-space: nowrap;
-    }
-    .filter-pill:hover,
-    .filter-pill.active {
-      color: #06080d;
-      background: var(--accent-emerald);
-      border-color: var(--accent-emerald);
-      box-shadow: 0 0 20px rgba(0, 245, 160, 0.3);
-    }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
-    }
-    @media (max-width: 920px) {
-      .projects-grid { grid-template-columns: 1fr; }
-    }
-
-    .project-card {
-      display: flex;
-      flex-direction: column;
-      padding: 1.75rem;
-      border-radius: 22px;
-      background: var(--bg-glass-card);
-      border: 1px solid var(--border-subtle);
-      backdrop-filter: blur(16px);
-      transition: var(--transition-smooth);
-    }
-    @media (max-width: 560px) {
-      .project-card { padding: 1.25rem; border-radius: 18px; }
-    }
-    .project-card.featured { border-color: rgba(0, 245, 160, 0.24); }
-    .project-card.flagship-wide {
-      grid-column: 1 / -1;
-      background: linear-gradient(145deg, rgba(0, 245, 160, 0.065), rgba(14, 21, 37, 0.86) 45%, rgba(0, 217, 245, 0.05));
-      border-color: rgba(0, 245, 160, 0.42);
-      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.42), 0 0 36px rgba(0, 245, 160, 0.08);
-    }
-    .fintech-rails-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.85rem;
-      margin-bottom: 1.25rem;
-    }
-    @media (max-width: 1024px) {
-      .fintech-rails-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 560px) {
-      .fintech-rails-grid { grid-template-columns: 1fr; }
-    }
-    .rail-tile {
-      padding: 0.9rem 1rem;
-      border-radius: 14px;
-      background: rgba(6, 8, 13, 0.62);
-      border: 1px solid rgba(0, 245, 160, 0.16);
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-    .rail-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.4rem;
-    }
-    .rail-num {
-      font-family: var(--font-mono);
-      font-size: 0.64rem;
-      letter-spacing: 0.08em;
-      color: var(--accent-emerald);
-      text-transform: uppercase;
-    }
-    .rail-metric {
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      color: var(--accent-cyan);
-    }
-    .rail-name {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-    .rail-desc {
-      font-size: 0.76rem;
-      line-height: 1.48;
-      color: var(--text-secondary);
-    }
-    .article-card.featured-paper {
-      border-color: rgba(0, 245, 160, 0.36);
-      background: linear-gradient(155deg, rgba(0, 245, 160, 0.06), rgba(14, 21, 37, 0.82));
-    }
-    .skill-group-card.fintech-spotlight {
-      grid-column: 1 / -1;
-      border-color: rgba(0, 245, 160, 0.34);
-      background: linear-gradient(145deg, rgba(0, 245, 160, 0.055), rgba(14, 21, 37, 0.84) 55%, rgba(0, 217, 245, 0.04));
-    }
-    .skill-group-card.fintech-spotlight .skill-bars {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.95rem 1.75rem;
-    }
-    @media (max-width: 768px) {
-      .skill-group-card.fintech-spotlight .skill-bars { grid-template-columns: 1fr; }
-    }
-    .project-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--border-bright);
-      background: var(--bg-glass-card-hover);
-      box-shadow: var(--shadow-card-hover);
-    }
-    .project-card .project-top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.9rem;
-    }
-    .project-card .project-badge {
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 0.24rem 0.6rem;
-      border-radius: 999px;
-      color: var(--accent-emerald);
-      background: rgba(0, 245, 160, 0.1);
-      border: 1px solid rgba(0, 245, 160, 0.25);
-    }
-    .project-card .project-metrics {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--accent-cyan);
-    }
-    .project-card .project-title {
-      font-size: clamp(1.25rem, 2.2vw, 1.45rem);
-      margin-bottom: 0.25rem;
-    }
-    .project-card .project-subtitle {
-      font-size: 0.86rem;
-      color: var(--accent-cyan);
-      font-weight: 500;
-      margin-bottom: 0.85rem;
-    }
-    .project-card .project-description {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      margin-bottom: 1.15rem;
-    }
-    .project-card .arch-box {
-      padding: 0.95rem 1.05rem;
-      border-radius: 14px;
-      background: rgba(6, 8, 13, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      margin-bottom: 1.25rem;
-      flex: 1;
-    }
-    .project-card .arch-heading {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin-bottom: 0.5rem;
-    }
-    .project-card .arch-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.42rem;
-    }
-    .project-card .arch-list li {
-      position: relative;
-      padding-left: 1rem;
-      font-size: 0.79rem;
-      color: var(--text-secondary);
-    }
-    .project-card .arch-list li::before {
-      content: '▹';
-      position: absolute;
-      left: 0;
-      color: var(--accent-emerald);
-    }
-    .project-card .project-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-      padding-top: 0.95rem;
-      border-top: 1px solid var(--border-subtle);
-    }
-    .project-card .tech-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.38rem;
-    }
-    .tech-tag {
-      padding: 0.22rem 0.58rem;
-      border-radius: 6px;
-      font-family: var(--font-mono);
-      font-size: 0.67rem;
-      color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.06);
-    }
-    .project-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--accent-emerald);
-    }
-    .project-link:hover { text-decoration: underline; }
-
-    /* ==========================================================================
-       PUBLISHED TECHNICAL PAPERS (MEDIUM)
-       ========================================================================== */
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.65rem 1.15rem;
-      border-radius: 12px;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-glass-card);
-      transition: var(--transition-fast);
-    }
-    @media (max-width: 560px) {
-      .btn-outline { width: 100%; }
-    }
-    .btn-outline:hover {
-      border-color: var(--accent-emerald);
-      color: var(--accent-emerald);
-    }
-
-    .articles-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.45rem;
-    }
-    @media (max-width: 992px) {
-      .articles-grid { grid-template-columns: 1fr; }
-    }
-
-    .article-card {
-      display: flex;
-      flex-direction: column;
-      padding: 1.65rem;
-      border-radius: 20px;
-      background: var(--bg-glass-card);
-      border: 1px solid var(--border-subtle);
-      transition: var(--transition-smooth);
-    }
-    @media (max-width: 560px) {
-      .article-card { padding: 1.25rem; }
-    }
-    .article-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--border-bright);
-      box-shadow: var(--shadow-card-hover);
-    }
-    .article-card:hover .article-cta {
-      color: var(--accent-emerald);
-      gap: 0.65rem;
-    }
-    .article-card .article-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      margin-bottom: 0.85rem;
-    }
-    .article-card .article-cat { color: var(--accent-cyan); }
-    .article-card .article-time { color: var(--text-muted); }
-    .article-card .article-title {
-      font-size: 1.18rem;
-      line-height: 1.35;
-      margin-bottom: 0.7rem;
-    }
-    .article-card .article-summary {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      margin-bottom: 1.2rem;
-      flex: 1;
-    }
-    .article-card .article-topics {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.38rem;
-      margin-bottom: 1.2rem;
-    }
-    .topic-pill {
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      color: var(--text-secondary);
-      background: rgba(255, 255, 255, 0.05);
-    }
-    .article-card .article-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      transition: var(--transition-fast);
-    }
-
-    /* ==========================================================================
-       EXPERIENCE TIMELINE
-       ========================================================================== */
-    .timeline {
-      position: relative;
-      padding-left: 1.85rem;
-      border-left: 2px solid rgba(0, 245, 160, 0.22);
-      display: flex;
-      flex-direction: column;
-      gap: 1.6rem;
-    }
-    @media (max-width: 640px) {
-      .timeline { padding-left: 1.1rem; gap: 1.2rem; }
-    }
-
-    .timeline-item { position: relative; }
-    .timeline-item .timeline-marker {
-      position: absolute;
-      left: -2.4rem;
-      top: 1.45rem;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--bg-deep);
-      border: 2px solid var(--accent-cyan);
-      display: grid;
-      place-items: center;
-    }
-    @media (max-width: 640px) {
-      .timeline-item .timeline-marker {
-        left: -1.65rem;
-        width: 14px;
-        height: 14px;
-      }
-    }
-    .timeline-item .marker-core {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent-emerald);
-    }
-    .timeline-item.current .timeline-marker {
-      border-color: var(--accent-emerald);
-      box-shadow: 0 0 15px var(--accent-emerald);
-    }
-
-    .timeline-card {
-      padding: 1.65rem;
-      border-radius: 20px;
-      background: var(--bg-glass-card);
-      border: 1px solid var(--border-subtle);
-      transition: var(--transition-smooth);
-    }
-    @media (max-width: 560px) {
-      .timeline-card { padding: 1.2rem; border-radius: 16px; }
-    }
-    .timeline-card:hover {
-      border-color: var(--border-bright);
-      background: var(--bg-glass-card-hover);
-    }
-    .timeline-card .timeline-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-    }
-    .timeline-card .role-badge {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: var(--accent-emerald);
-      margin-bottom: 0.2rem;
-    }
-    .timeline-card .role-title {
-      font-size: clamp(1.12rem, 2vw, 1.3rem);
-    }
-    .timeline-card .role-company {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-    }
-    .timeline-card .role-period {
-      padding: 0.28rem 0.7rem;
-      border-radius: 999px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--accent-cyan);
-      background: rgba(0, 217, 245, 0.08);
-      border: 1px solid rgba(0, 217, 245, 0.25);
-    }
-    .timeline-card .role-highlights {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      margin-bottom: 1.15rem;
-    }
-    .timeline-card .role-highlights li {
-      position: relative;
-      padding-left: 1.1rem;
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-    }
-    .timeline-card .role-highlights li::before {
-      content: '→';
-      position: absolute;
-      left: 0;
-      color: var(--accent-emerald);
-    }
-    .timeline-card .role-stack {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    /* ==========================================================================
-       TECHNICAL REPERTOIRE MATRIX
-       ========================================================================== */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.45rem;
-    }
-    @media (max-width: 920px) {
-      .skills-grid { grid-template-columns: 1fr; }
-    }
-
-    .skill-group-card {
-      padding: 1.65rem;
-      border-radius: 22px;
-      background: var(--bg-glass-card);
-      border: 1px solid var(--border-subtle);
-      transition: var(--transition-smooth);
-    }
-    @media (max-width: 560px) {
-      .skill-group-card { padding: 1.25rem; border-radius: 18px; }
-    }
-    .skill-group-card:hover {
-      border-color: var(--border-bright);
-      box-shadow: var(--shadow-card-hover);
-    }
-    .skill-group-card .skill-group-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
-    }
-    .skill-group-card .group-title { font-size: 1.15rem; }
-    .skill-group-card .group-subtitle {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-    }
-    .skill-group-card .group-badge {
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      color: var(--accent-cyan);
-      padding: 0.2rem 0.58rem;
-      border-radius: 999px;
-      background: rgba(0, 217, 245, 0.1);
-    }
-    .skill-group-card .skill-bars {
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-    }
-    .skill-info {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 0.35rem;
-      font-size: 0.82rem;
-    }
-    .skill-meta {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-    .skill-tag {
-      padding: 0.1rem 0.42rem;
-      border-radius: 4px;
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      color: var(--accent-emerald);
-      background: rgba(0, 245, 160, 0.12);
-    }
-    .skill-pct {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--text-muted);
-    }
-    .skill-track {
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.07);
-      overflow: hidden;
-    }
-    .skill-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: var(--grad-aurora);
-    }
-
-    /* ==========================================================================
-       EDUCATION & EXECUTIVE CONTACT
-       ========================================================================== */
-    .education-strip {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.4rem;
-      margin-bottom: 2.5rem;
-    }
-    @media (max-width: 768px) {
-      .education-strip { grid-template-columns: 1fr; gap: 1rem; }
-    }
-
-    .edu-card {
-      padding: 1.45rem;
-      border-radius: 18px;
-      background: var(--bg-glass-card);
-      border: 1px solid var(--border-subtle);
-    }
-    @media (max-width: 560px) {
-      .edu-card { padding: 1.2rem; }
-    }
-    .edu-card .edu-top {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--accent-cyan);
-      margin-bottom: 0.5rem;
-    }
-    .edu-card .edu-degree {
-      font-size: 1rem;
-      margin-bottom: 0.25rem;
-    }
-    .edu-card .edu-inst {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--accent-emerald);
-      margin-bottom: 0.4rem;
-    }
-    .edu-card .edu-detail {
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-    }
-
-    .contact-cta-card {
-      position: relative;
-      padding: 3rem 2.25rem;
-      border-radius: 26px;
-      background: linear-gradient(145deg, rgba(18, 24, 36, 0.92), rgba(10, 14, 22, 0.96));
-      border: 1px solid rgba(0, 245, 160, 0.3);
-      overflow: hidden;
-      text-align: center;
-      box-shadow: var(--shadow-neon);
-    }
-    @media (max-width: 640px) {
-      .contact-cta-card { padding: 2rem 1.15rem; border-radius: 20px; }
-    }
-    .contact-cta-card .contact-heading {
-      font-size: clamp(1.6rem, 3.5vw, 2.75rem);
-      margin: 0.8rem 0 0.7rem;
-    }
-    .contact-cta-card .contact-sub {
-      color: var(--text-secondary);
-      max-width: 620px;
-      font-size: 0.92rem;
-      margin: 0 auto 2rem;
-    }
-
-    .contact-direct-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.95rem;
-    }
-    @media (max-width: 960px) {
-      .contact-direct-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 540px) {
-      .contact-direct-grid { grid-template-columns: 1fr; }
-    }
-
-    .contact-pill {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-      padding: 1.05rem;
-      border-radius: 16px;
-      background: rgba(6, 8, 13, 0.65);
-      border: 1px solid var(--border-subtle);
-      transition: var(--transition-fast);
-      word-break: break-word;
-    }
-    .contact-pill:hover {
-      border-color: var(--accent-emerald);
-      transform: translateY(-3px);
-    }
-    .contact-pill .pill-label {
-      font-family: var(--font-mono);
-      font-size: 0.64rem;
-      color: var(--accent-emerald);
-      letter-spacing: 0.08em;
-    }
-    .contact-pill .pill-value {
-      font-weight: 600;
-      font-size: 0.85rem;
-      color: var(--text-primary);
-    }
-
-    /* ==========================================================================
-       FOOTER & INTERACTIVE CLI MODAL
-       ========================================================================== */
-    .site-footer {
-      padding: 1.85rem 0;
-      border-top: 1px solid var(--border-subtle);
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      position: relative;
-      z-index: 2;
-    }
-    .site-footer .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-    }
-    @media (max-width: 640px) {
-      .site-footer .footer-inner {
-        flex-direction: column;
-        text-align: center;
-      }
-    }
-    .site-footer .footer-brand {
-      font-family: var(--font-display);
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-    .site-footer .footer-cmd {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--text-secondary);
-    }
-    .site-footer .footer-cmd kbd {
-      padding: 0.15rem 0.4rem;
-      border-radius: 4px;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--accent-emerald);
-    }
-
-    .terminal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(3, 5, 9, 0.82);
-      backdrop-filter: blur(10px);
-      display: none;
-      place-items: center;
-      padding: 1rem;
-    }
-    .terminal-backdrop.open {
-      display: grid;
-    }
-
-    .terminal-modal {
-      width: 100%;
-      max-width: 740px;
-      max-height: 88vh;
-      display: flex;
-      flex-direction: column;
-      border-radius: 18px;
-      overflow: hidden;
-      background: #070a10;
-      border: 1px solid rgba(0, 245, 160, 0.38);
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85);
-      font-family: var(--font-mono);
-    }
-    .terminal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      padding: 0.7rem 1rem;
-      background: rgba(255, 255, 255, 0.04);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .terminal-header .terminal-title {
-      font-size: 0.72rem;
-      color: var(--text-secondary);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .terminal-header .terminal-close {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: var(--text-muted);
-      padding: 0.2rem 0.5rem;
-      border-radius: 4px;
-      background: rgba(255, 255, 255, 0.06);
-      flex-shrink: 0;
-    }
-    .terminal-quick-bar {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.38rem;
-      padding: 0.6rem 1rem;
-      background: rgba(0, 245, 160, 0.04);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .terminal-quick-bar .quick-label {
-      font-size: 0.68rem;
-      color: var(--text-muted);
-      margin-right: 0.2rem;
-    }
-    .terminal-quick-bar .quick-chip {
-      padding: 0.2rem 0.52rem;
-      border-radius: 6px;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: var(--accent-emerald);
-      background: rgba(0, 245, 160, 0.1);
-      border: 1px solid rgba(0, 245, 160, 0.25);
-    }
-    .terminal-quick-bar .quick-chip:hover {
-      background: var(--accent-emerald);
-      color: #06080d;
-    }
-    .terminal-body {
-      padding: 1rem;
-      height: 270px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-      font-size: 0.76rem;
-    }
-    @media (max-width: 560px) {
-      .terminal-body { height: 220px; font-size: 0.72rem; }
-    }
-    .terminal-body .term-cmd-line {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      color: var(--text-primary);
-      font-weight: 600;
-      margin-bottom: 0.25rem;
-    }
-    .terminal-body .prompt { color: var(--accent-emerald); }
-    .terminal-body .term-line {
-      color: var(--text-secondary);
-      line-height: 1.5;
-      word-break: break-word;
-    }
-    .terminal-body .term-block.accent .term-line { color: var(--accent-cyan); }
-
-    .terminal-input-row {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.7rem 1rem;
-      border-top: 1px solid var(--border-subtle);
-      background: rgba(255, 255, 255, 0.02);
-    }
-    .terminal-input-row .prompt {
-      font-size: 0.74rem;
-      color: var(--accent-emerald);
-    }
-    @media (max-width: 480px) {
-      .terminal-input-row .prompt { display: none; }
-    }
-    .terminal-input-row .terminal-input {
-      flex: 1;
-      min-width: 0;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--text-primary);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-    }
-    .terminal-input-row .term-exec-btn {
-      padding: 0.32rem 0.75rem;
-      border-radius: 6px;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: #06080d;
-      background: var(--accent-emerald);
-      flex-shrink: 0;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shibil Das — Senior Backend Engineer, Payments</title>
+<meta name="description" content="Shibil Das T P, senior backend engineer for payments and fintech. Built a payment and billing engine on HDFC Bank SmartGateway processing INR 1–3 crore a month, and an open-source UPI, gateway and mandates stack on Node.js, TypeScript and PostgreSQL.">
+<meta name="author" content="Shibil Das T P">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shibil Das — Senior Backend Engineer, Payments">
+<meta property="og:description" content="Payment systems where every rupee balances: idempotent APIs, exactly-once debits, double-entry ledgers and reconciliation.">
+<meta property="og:image" content="https://shibildas.github.io/shibildas/shibil-das.jpg">
+<link rel="icon" type="image/png" href="app-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4F6F9;      /* security-paper grey-blue */
+  --sheet:#FFFFFF;
+  --ink:#14213D;        /* banknote navy */
+  --ink-2:#4A5672;
+  --rule:#D5DBE5;
+  --credit:#0E7A5A;     /* ledger green */
+  --debit:#B3261E;      /* ledger red, used sparingly */
+  --stamp:#2443A8;      /* signature blue for links/actions */
+  --sans:"IBM Plex Sans",system-ui,sans-serif;
+  --serif:"IBM Plex Serif",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--stamp);text-underline-offset:3px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--stamp);outline-offset:3px;border-radius:2px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:16px;top:12px;background:var(--sheet);padding:8px 12px;z-index:10}
+
+/* header */
+header.top{position:sticky;top:0;z-index:5;background:rgba(244,246,249,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+header.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.brand{font-weight:600;color:var(--ink);text-decoration:none;margin-right:auto;letter-spacing:-.01em}
+.brand span{color:var(--ink-2);font-weight:400}
+nav.top a{color:var(--ink-2);text-decoration:none;font-size:15px}
+nav.top a:hover{color:var(--ink)}
+nav.top{display:flex;gap:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:6px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:#0b1530;color:#fff}
+.btn:hover{background:var(--sheet)}
+@media (max-width:760px){nav.top{display:none}.brand span{display:none}header.top .btn{padding:8px 12px;font-size:14px}}
+@media (max-width:520px){.ledger th,.ledger td,.st-head,.st-meta,.st-foot{padding-left:14px;padding-right:14px}.ledger td.acct{width:52%}.st-foot{flex-direction:column;align-items:flex-start}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--rule)}
+.guilloche{position:absolute;inset:0;pointer-events:none;opacity:.55}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;padding-top:72px;padding-bottom:80px;align-items:center}
+@media (max-width:960px){.hero .wrap{grid-template-columns:1fr;gap:40px;padding-top:48px}}
+.who{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.who img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--sheet);box-shadow:0 0 0 1px var(--rule)}
+.who p{margin:0;font-size:15px;color:var(--ink-2);line-height:1.4}
+.who strong{color:var(--ink);display:block;font-size:16px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(36px,5vw,58px);line-height:1.06;letter-spacing:-.02em;margin:0 0 24px;max-width:16ch}
+.lede{font-size:18px;color:var(--ink-2);max-width:56ch;margin:0 0 28px}
+.lede b{color:var(--ink);font-weight:600}
+.status{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--ink-2);margin:0 0 30px;padding:0;list-style:none}
+.status li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--credit);margin-right:8px;vertical-align:2px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+
+/* the statement */
+.statement{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;box-shadow:0 1px 0 var(--rule),0 18px 40px -24px rgba(20,33,61,.35);font-size:14px}
+.st-head{display:flex;justify-content:space-between;align-items:baseline;padding:16px 20px;border-bottom:1px solid var(--rule)}
+.st-head h2{font:600 15px/1.3 var(--sans);margin:0}
+.st-head span{font:400 13px var(--mono);color:var(--ink-2)}
+.st-meta{padding:10px 20px;border-bottom:1px dashed var(--rule);font:400 12.5px/1.6 var(--mono);color:var(--ink-2)}
+.st-meta b{color:var(--ink);font-weight:500}
+table.ledger{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ledger th{font:500 12.5px var(--sans);color:var(--ink-2);text-align:left;padding:10px 20px 6px}
+.ledger th.n,.ledger td.n{text-align:right}
+.ledger td{padding:7px 20px;border-top:1px solid #EEF1F5;vertical-align:top}
+.ledger td.acct{font-weight:500}
+.ledger td.acct small{display:block;font-weight:400;color:var(--ink-2);font-size:12.5px}
+.ledger td.n{font-family:var(--mono);font-size:13.5px;white-space:nowrap}
+.dr{color:var(--debit)} .cr{color:var(--credit)}
+.ledger tr.reject td{color:var(--ink-2);background:#FBF3F2}
+.ledger tr.reject s{text-decoration-color:rgba(179,38,30,.6)}
+.ledger tr.reject td.acct small{color:var(--debit)}
+.st-foot{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 20px;border-top:1.5px solid var(--ink);font-family:var(--mono);font-size:13.5px}
+.check{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-weight:600;color:var(--credit)}
+.check svg{width:18px;height:18px}
+.js .ledger tbody tr,.js .st-foot .check{opacity:0;transform:translateY(4px)}
+.js .posted .ledger tbody tr,.js .posted .st-foot .check{opacity:1;transform:none;transition:opacity .35s ease,transform .35s ease}
+@media (prefers-reduced-motion:reduce){.js .ledger tbody tr,.js .st-foot .check{opacity:1;transform:none}}
+
+/* sections */
+section{padding:88px 0;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+h2.sec{font-family:var(--serif);font-weight:600;font-size:clamp(28px,3.2vw,38px);letter-spacing:-.015em;line-height:1.15;margin:0 0 14px;max-width:24ch}
+.sec-lede{color:var(--ink-2);font-size:17px;max-width:62ch;margin:0 0 44px}
+
+/* proof */
+.proof{display:grid;grid-template-columns:repeat(4,1fr);border-top:1.5px solid var(--ink);border-bottom:1px solid var(--rule)}
+.proof div{padding:22px 22px 24px 0}
+.proof div+div{padding-left:22px;border-left:1px solid var(--rule)}
+.proof b{display:block;font:600 26px/1.15 var(--serif);margin-bottom:6px;letter-spacing:-.01em}
+.proof p{margin:0;color:var(--ink-2);font-size:15px}
+@media (max-width:860px){.proof{grid-template-columns:1fr 1fr}.proof div:nth-child(3){padding-left:0;border-left:0}.proof div:nth-child(n+3){border-top:1px solid var(--rule)}}
+@media (max-width:480px){.proof{grid-template-columns:1fr}.proof div,.proof div+div{padding-left:0;border-left:0}.proof div+div{border-top:1px solid var(--rule)}}
+
+/* flagship */
+.flag{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+@media (max-width:960px){.flag{grid-template-columns:1fr}.diagram{position:static}}
+.diagram{position:sticky;top:88px;background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:18px}
+.diagram svg{width:100%;height:auto;display:block}
+.diagram figcaption{font-size:13.5px;color:var(--ink-2);margin-top:10px}
+.guarantees{list-style:none;margin:0;padding:0}
+.guarantees li{padding:16px 0;border-top:1px solid var(--rule)}
+.guarantees li:last-child{border-bottom:1px solid var(--rule)}
+.guarantees h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.guarantees p{margin:0;color:var(--ink-2);font-size:15.5px}
+.guarantees .ev{display:block;margin-top:6px;font:400 13px var(--mono);color:var(--credit)}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* production */
+.prod{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px}
+@media (max-width:960px){.prod{grid-template-columns:1fr}}
+.flow{list-style:none;margin:0;padding:0;counter-reset:f}
+.flow li{position:relative;padding:0 0 22px 44px;counter-increment:f}
+.flow li::before{content:counter(f);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font:600 13px var(--sans)}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:14px;top:30px;bottom:2px;border-left:1.5px dashed var(--rule)}
+.flow h3{font:600 16.5px/1.4 var(--sans);margin:2px 0 2px}
+.flow p{margin:0;color:var(--ink-2);font-size:15.5px}
+.note{font-size:14px;color:var(--ink-2);margin-top:6px}
+
+/* experience */
+.roles{list-style:none;margin:0;padding:0}
+.role{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:28px 0;border-top:1px solid var(--rule)}
+.role:last-child{border-bottom:1px solid var(--rule)}
+@media (max-width:760px){.role{grid-template-columns:1fr;gap:8px}}
+.role .when{color:var(--ink-2);font-size:15px}
+.role .when b{display:block;color:var(--ink);font-weight:600}
+.role h3{font:600 19px/1.3 var(--sans);margin:0 0 4px}
+.role .co{color:var(--ink-2);margin:0 0 12px;font-size:15.5px}
+.role ul{margin:0;padding-left:18px}
+.role li{margin:0 0 6px}
+.edu{margin-top:36px;display:grid;grid-template-columns:200px 1fr;gap:32px}
+@media (max-width:760px){.edu{grid-template-columns:1fr;gap:8px}}
+.edu h3{margin:0;font:600 15px var(--sans);color:var(--ink-2)}
+.edu p{margin:0 0 4px}
+
+/* writing */
+.posts{list-style:none;margin:0;padding:0;columns:2;column-gap:48px}
+@media (max-width:760px){.posts{columns:1}}
+.posts li{break-inside:avoid;padding:14px 0;border-top:1px solid var(--rule)}
+.posts a{font-weight:600;color:var(--ink);text-decoration:none}
+.posts a:hover{color:var(--stamp);text-decoration:underline}
+.posts p{margin:4px 0 0;color:var(--ink-2);font-size:15px}
+.feature-post{background:var(--sheet);border:1px solid var(--rule);border-left:4px solid var(--credit);border-radius:8px;padding:22px 24px;margin-bottom:28px}
+.feature-post a{font:600 21px/1.3 var(--serif);color:var(--ink);text-decoration:none}
+.feature-post a:hover{text-decoration:underline}
+.feature-post p{margin:8px 0 0;color:var(--ink-2)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:32px}
+@media (max-width:860px){.skills{grid-template-columns:1fr}}
+.skills h3{font:600 16px var(--sans);margin:0 0 10px;padding-bottom:8px;border-bottom:1.5px solid var(--ink)}
+.skills p{margin:0;color:var(--ink-2);font-size:15.5px}
+
+/* contact */
+.contact{background:var(--ink);color:#E8ECF4;border-bottom:0}
+.contact h2.sec{color:#fff}
+.contact .sec-lede{color:#B9C2D6}
+.contact a{color:#fff}
+.contact-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:end}
+@media (max-width:860px){.contact-grid{grid-template-columns:1fr}}
+.mail{font:600 clamp(24px,3.4vw,40px)/1.15 var(--serif);text-decoration:none;border-bottom:2px solid rgba(255,255,255,.35)}
+.mail:hover{border-bottom-color:#fff}
+.contact dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 20px;font-size:16px}
+.contact dt{color:#9AA6C0}
+.contact dd{margin:0}
+.contact .btn{border-color:#fff;color:#fff}
+.contact .btn.primary{background:#fff;color:var(--ink)}
+.contact .btn:hover{background:rgba(255,255,255,.1)}
+.contact .btn.primary:hover{background:#E8ECF4}
+footer{background:var(--ink);color:#8C98B4;font-size:14px;padding:0 0 40px}
+footer .wrap{border-top:1px solid rgba(255,255,255,.15);padding-top:20px}
+</style>
 </head>
 <body>
-  <!-- Interactive Distributed Topology Canvas & Ambient Cursor Glow -->
-  <canvas id="networkCanvas" class="network-canvas" aria-hidden="true"></canvas>
-  <div id="cursorSpotlight" class="cursor-spotlight" aria-hidden="true"></div>
-  <div class="ambient-orb orb-emerald" aria-hidden="true"></div>
-  <div class="ambient-orb orb-indigo" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Shibil Das <span>— backend, payments</span></a>
+    <nav class="top" aria-label="Sections">
+      <a href="#stack">Payments stack</a>
+      <a href="#production">Production</a>
+      <a href="#experience">Experience</a>
+      <a href="#writing">Writing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn primary" href="Shibil_Das_Resume.pdf" download>Download résumé</a>
+  </div>
+</header>
 
-  <!-- Sticky Glass Navigation Header -->
-  <header id="siteHeader" class="site-header">
-    <div class="container nav-inner">
-      <a href="#about" class="brand" data-sound="hover">
-        <span class="brand-mark has-icon">
-          <img src="app-icon.png" alt="Shibil Das App Icon" class="brand-icon-img" />
-          <span class="brand-dot"></span>
-        </span>
-        <div class="brand-text">
-          <span class="brand-name">SHIBIL DAS</span>
-          <span class="brand-role">LEAD SOFTWARE ENGINEER</span>
-        </div>
-      </a>
-
-      <nav id="navLinks" class="nav-links">
-        <a href="#about" class="nav-item" data-sound="hover">Overview</a>
-        <a href="#architecture" class="nav-item" data-sound="hover">Live Simulator</a>
-        <a href="#projects" class="nav-item" data-sound="hover">Systems</a>
-        <a href="#publications" class="nav-item" data-sound="hover">Papers</a>
-        <a href="#experience" class="nav-item" data-sound="hover">Leadership</a>
-        <a href="#skills" class="nav-item" data-sound="hover">Repertoire</a>
-        <a href="#contact" class="nav-item" data-sound="hover">Contact</a>
-
-        <a href="tel:+919633450878" class="mobile-call-cta nav-item">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-          </svg>
-          <span>Call +91 9633450878</span>
-        </a>
-      </nav>
-
-      <div class="nav-actions">
-        <button type="button" id="soundToggleBtn" class="action-pill sound-btn" title="Toggle Interactive UI Audio">
-          <span id="soundWave" class="sound-wave">
-            <i></i><i></i><i></i>
-          </span>
-          <span id="soundLabel" class="action-label">Audio</span>
-        </button>
-
-        <button type="button" id="cliOpenBtn" class="action-pill cli-btn" title="Open System Terminal (Ctrl + K)">
-          <span class="cli-prompt">&gt;_</span>
-          <span class="cli-label">CLI</span>
-          <kbd class="kbd-hint">⌘K</kbd>
-        </button>
-
-        <a href="tel:+919633450878" class="btn-cta-nav call-btn" title="Call Shibil Das (+91 9633450878)" data-sound="hover">
-          <span class="call-icon-pulse">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-            </svg>
-          </span>
-          <span class="call-text">Call Now</span>
-        </a>
-
-        <button type="button" id="mobileMenuBtn" class="mobile-toggle" aria-label="Toggle navigation">
-          <span id="mobileMenuIcon"></span>
-        </button>
+<main id="main">
+<div class="hero">
+  <svg class="guilloche" aria-hidden="true" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice"><g id="g" fill="none" stroke="#C9D3E3" stroke-width="0.7"></g></svg>
+  <div class="wrap">
+    <div>
+      <div class="who">
+        <img src="shibil-das.jpg" alt="Portrait of Shibil Das" width="52" height="52">
+        <p><strong>Shibil Das T P</strong>Senior backend engineer · Bengaluru</p>
+      </div>
+      <h1>I build payment systems where every rupee balances.</h1>
+      <p class="lede">Backend engineer in <b>Node.js, TypeScript and PostgreSQL</b>. I built and ran a payment collection and billing engine on <b>HDFC Bank SmartGateway</b> that processes <b>INR 1–3 crore a month</b>, and an open-source stack covering UPI-style switching, card tokenisation, real-time risk and mandates.</p>
+      <ul class="status">
+        <li>Open to senior backend roles in fintech</li>
+        <li>Can join immediately</li>
+        <li>Bengaluru, or ready to relocate</li>
+      </ul>
+      <div class="ctas">
+        <a class="btn primary" href="mailto:shibildas@gmail.com?subject=Senior%20backend%20role">Email me</a>
+        <a class="btn" href="tel:+919633450878">Call +91 96334 50878</a>
+        <a class="btn" href="https://github.com/shibildas/fintech">See the code</a>
       </div>
     </div>
-  </header>
 
-  <main>
-    <!-- =========================================================================
-         HERO SECTION — EXECUTIVE ARCHITECTURE & HOLOGRAPHIC PORTRAIT
-         ========================================================================= -->
-    <section id="about" class="hero-section">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-content">
-            <div class="status-banner">
-              <span class="pulse-dot"></span>
-              <span class="status-text">Lead Software Engineer • Bengaluru, Karnataka</span>
-              <span class="status-divider">|</span>
-              <span class="status-highlight">Available for Staff / Lead Roles</span>
-            </div>
+    <figure class="statement" id="statement" aria-label="Example ledger posting from the payments stack" style="margin:0">
+      <div class="st-head"><h2>Ledger posting</h2><span>txn RRN 634112907758</span></div>
+      <div class="st-meta">idempotency-key <b>ord_7Q2K…f91</b> · state <b>CAPTURED → SETTLED</b></div>
+      <table class="ledger">
+        <thead><tr><th scope="col">Account</th><th class="n" scope="col">Debit</th><th class="n" scope="col">Credit</th></tr></thead>
+        <tbody>
+          <tr><td class="acct">Payer bank<small>UPI debit, 0200/0210</small></td><td class="n dr">1,250.00</td><td class="n"></td></tr>
+          <tr><td class="acct">Merchant payable<small>net of MDR</small></td><td class="n"></td><td class="n cr">1,227.87</td></tr>
+          <tr><td class="acct">MDR income<small>1.5% fee</small></td><td class="n"></td><td class="n cr">18.75</td></tr>
+          <tr><td class="acct">GST payable<small>18% on fee</small></td><td class="n"></td><td class="n cr">3.38</td></tr>
+          <tr class="reject"><td class="acct"><s>Payer bank (retry)</s><small>Duplicate request, same RRN: rejected, not posted</small></td><td class="n"><s>1,250.00</s></td><td class="n"></td></tr>
+        </tbody>
+      </table>
+      <div class="st-foot"><span>Σ debit 1,250.00 = Σ credit 1,250.00</span><span class="check"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.5l2.6 2.6L14 7.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Balanced</span></div>
+    </figure>
+  </div>
+</div>
 
-            <h1 class="hero-title">
-              Engineering
-              <span class="gradient-text">Systems That Scale.</span>
-            </h1>
-
-            <p class="hero-subtitle">
-              I’m <strong>Shibil Das T P</strong> — a Lead Software Engineer directing a
-              <strong>21-member cross-functional engineering team</strong> and specializing in
-              <strong>Payments &amp; FinTech Infrastructure</strong>, fault-tolerant distributed backends,
-              <strong>RabbitMQ (AMQP)</strong> event buses, and <strong>KrakenD</strong> API gateways—processing
-              <strong>₹1–3 Cr/month</strong> in production with zero payment leakage and engineering all
-              <strong>4 core financial rails</strong> from first principles.
-            </p>
-
-            <div class="hero-quote-box">
-              <span class="quote-bar"></span>
-              <p>“Progressed from Junior to Lead Software Engineer in 3+ years by combining deep distributed-systems rigor with AI-accelerated engineering velocity (+35% faster delivery).”</p>
-            </div>
-
-            <div class="hero-cta-row">
-              <a href="#projects" class="btn-primary" data-sound="hover">
-                <span>Explore Production Systems</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </a>
-
-              <button type="button" id="heroCliBtn" class="btn-secondary" data-sound="hover">
-                <span class="mono-accent">&gt;_</span>
-                <span>Launch Interactive CLI</span>
-              </button>
-            </div>
-
-            <div class="social-strip">
-              <a href="https://github.com/shibildas/fintech" target="_blank" rel="noopener noreferrer" class="social-chip" data-sound="hover" style="border-color: rgba(0, 245, 160, 0.42); color: var(--accent-emerald);">
-                <span>FinTech 4-Rail Stack</span>
-              </a>
-              <a href="https://github.com/shibildas" target="_blank" rel="noopener noreferrer" class="social-chip" data-sound="hover">
-                <span>GitHub</span>
-              </a>
-              <a href="https://www.linkedin.com/in/shibil-dev/" target="_blank" rel="noopener noreferrer" class="social-chip" data-sound="hover">
-                <span>LinkedIn</span>
-              </a>
-              <a href="https://medium.com/@shibildas" target="_blank" rel="noopener noreferrer" class="social-chip" data-sound="hover">
-                <span>Medium Papers</span>
-              </a>
-              <a href="https://leetcode.com/shibildev" target="_blank" rel="noopener noreferrer" class="social-chip" data-sound="hover">
-                <span>LeetCode</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="hero-visual">
-            <div class="portrait-stage">
-              <div class="orbital-ring ring-outer" aria-hidden="true"></div>
-              <div class="orbital-ring ring-inner" aria-hidden="true"></div>
-
-              <div class="floating-chip chip-top-left">
-                <span class="chip-icon emerald">⚡</span>
-                <div>
-                  <div class="chip-title">21-Member Team</div>
-                  <div class="chip-sub">Engineering Leadership</div>
-                </div>
-              </div>
-
-              <div class="floating-chip chip-top-right">
-                <span class="chip-icon cyan">🛡️</span>
-                <div>
-                  <div class="chip-title">₹1–3 Cr / Month</div>
-                  <div class="chip-sub">Zero Payment Leakage</div>
-                </div>
-              </div>
-
-              <div class="floating-chip chip-bottom-left">
-                <span class="chip-icon indigo">🔄</span>
-                <div>
-                  <div class="chip-title">RabbitMQ &amp; KrakenD</div>
-                  <div class="chip-sub">Event-Driven Core</div>
-                </div>
-              </div>
-
-              <div class="portrait-card">
-                <div class="portrait-image-wrap">
-                  <img src="shibil-das.jpg" alt="Shibil Das T P — Lead Software Engineer" class="portrait-img" />
-                  <div class="portrait-vignette"></div>
-                </div>
-                <div class="portrait-caption">
-                  <div class="caption-header">
-                    <div>
-                      <h2 class="caption-name">Shibil Das T P</h2>
-                      <p class="caption-role">Lead Software Engineer @ Packapeer</p>
-                    </div>
-                    <span class="live-badge">
-                      <span class="live-dot"></span>
-                      ACTIVE
-                    </span>
-                  </div>
-                  <div class="caption-quote">“Engineering systems that scale.”</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- High-Impact Telemetry KPI Strip -->
-        <div class="metrics-grid">
-          <div class="metric-card" data-sound="hover">
-            <div class="metric-top">
-              <span class="metric-value">21</span>
-              <span class="metric-suffix"> Engineers</span>
-            </div>
-            <div class="metric-label">Cross-Functional Team Led</div>
-            <p class="metric-detail">Direct people management, RFC governance, Liquibase DB standards &amp; mentorship</p>
-          </div>
-
-          <div class="metric-card" data-sound="hover">
-            <div class="metric-top">
-              <span class="metric-value">₹1–3 Cr</span>
-              <span class="metric-suffix">/mo</span>
-            </div>
-            <div class="metric-label">Payment Volume Processed</div>
-            <p class="metric-detail">Zero payment leakage via HDFC SmartGateway &amp; ~1,000 automated monthly tax invoices</p>
-          </div>
-
-          <div class="metric-card" data-sound="hover">
-            <div class="metric-top">
-              <span class="metric-value">10,000</span>
-              <span class="metric-suffix">+</span>
-            </div>
-            <div class="metric-label">Daily Active Visitors</div>
-            <p class="metric-detail">2,800+ concurrent active daily students &amp; staff via KrakenD API Gateway</p>
-          </div>
-
-          <div class="metric-card" data-sound="hover">
-            <div class="metric-top">
-              <span class="metric-value">35</span>
-              <span class="metric-suffix">% Faster</span>
-            </div>
-            <div class="metric-label">Engineering Lead Time</div>
-            <p class="metric-detail">Pioneered AI prompt-driven workflows (Cursor &amp; LLMs), doubling deploy velocity</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         INTERACTIVE DISTRIBUTED EVENT PIPELINE SIMULATOR
-         ========================================================================= -->
-    <section id="architecture" class="section simulator-section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="badge">INTERACTIVE ARCHITECTURE LAB</span>
-            <h2 class="section-title">
-              Live Distributed <span class="gradient-text">Event Pipeline Simulator</span>
-            </h2>
-            <p class="section-desc">
-              Experience how my production architectures handle high-concurrency webhooks, Redis idempotency locking, RabbitMQ (AMQP) message routing, and zero-leakage PostgreSQL financial settlement.
-            </p>
-          </div>
-
-          <button type="button" id="simulateBtn" class="btn-simulate">
-            <span class="sim-indicator"></span>
-            <span id="simulateBtnText">Trigger Live Event Pipeline</span>
-          </button>
-        </div>
-
-        <div class="simulator-board">
-          <div class="pipeline-track">
-            <div class="pipeline-node" data-step="1">
-              <div class="node-header">
-                <span class="node-step">01</span>
-                <span class="node-tech">KrakenD / Crypto SHA-256</span>
-              </div>
-              <h3 class="node-title">Edge Gateway &amp; HMAC</h3>
-              <p class="node-desc">Timing-safe signature verification &amp; ±300s replay protection window</p>
-              <div class="node-pulse-bar"></div>
-            </div>
-
-            <div class="pipeline-node" data-step="2">
-              <div class="node-header">
-                <span class="node-step">02</span>
-                <span class="node-tech">Upstash Redis Cluster</span>
-              </div>
-              <h3 class="node-title">Idempotency Lock</h3>
-              <p class="node-desc">Atomic SHA-256 payload fingerprinting &amp; distributed TTL locking</p>
-              <div class="node-pulse-bar"></div>
-            </div>
-
-            <div class="pipeline-node" data-step="3">
-              <div class="node-header">
-                <span class="node-step">03</span>
-                <span class="node-tech">RabbitMQ Topic Exchange</span>
-              </div>
-              <h3 class="node-title">AMQP Event Bus</h3>
-              <p class="node-desc">Durable message routing with Awilix IoC consumer microservices</p>
-              <div class="node-pulse-bar"></div>
-            </div>
-
-            <div class="pipeline-node" data-step="4">
-              <div class="node-header">
-                <span class="node-step">04</span>
-                <span class="node-tech">PostgreSQL / Full Jitter</span>
-              </div>
-              <h3 class="node-title">Settlement &amp; DLQ Guard</h3>
-              <p class="node-desc">Zero-leakage transaction commit or exponential backoff with Full Jitter</p>
-              <div class="node-pulse-bar"></div>
-            </div>
-          </div>
-
-          <div class="telemetry-console">
-            <div class="console-bar">
-              <div class="window-dots">
-                <span></span><span></span><span></span>
-              </div>
-              <span class="console-title">amqp-relay-cluster://telemetry-stream (p99: 84ms)</span>
-              <span id="consoleStatus" class="console-status">READY</span>
-            </div>
-            <div id="consoleBody" class="console-body">
-              <div class="log-row" data-status="info">
-                <span class="log-time">00:00.00</span>
-                <span class="log-stage">[SYSTEM]</span>
-                <span class="log-msg">RelayQueue &amp; AMQP Distributed Cluster initialized. Ready for event ingestion.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         FLAGSHIP PRODUCTION SYSTEMS & OPEN-SOURCE ARCHITECTURE
-         ========================================================================= -->
-    <section id="projects" class="section projects-section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="badge badge-cyan">PRODUCTION CASE STUDIES</span>
-            <h2 class="section-title">
-              Architected for <span class="gradient-text">High Throughput &amp; Reliability</span>
-            </h2>
-            <p class="section-desc">
-              Battle-tested distributed systems, asynchronous webhook gateways, and automated financial engines.
-            </p>
-          </div>
-
-          <div class="filter-pills">
-            <button type="button" class="filter-pill active" data-filter="ALL">ALL</button>
-            <button type="button" class="filter-pill" data-filter="FINTECH">FINTECH</button>
-            <button type="button" class="filter-pill" data-filter="DISTRIBUTED">DISTRIBUTED</button>
-            <button type="button" class="filter-pill" data-filter="FULLSTACK">FULLSTACK</button>
-          </div>
-        </div>
-
-        <div class="projects-grid">
-          <!-- Project 1: Payments & Fintech Infrastructure Stack (Full-Width Flagship Showcase) -->
-          <article class="project-card featured flagship-wide" data-category="FINTECH" data-sound="hover">
-            <div class="project-top-bar">
-              <span class="project-badge">Flagship FinTech Architecture • 4 Financial Rails</span>
-              <span class="project-metrics">1,270 TPS • p95 1.05ms • 10k Cycles / 14.6ms • 85/85 Tests</span>
-            </div>
-            <h3 class="project-title">Payments &amp; Fintech Infrastructure Stack</h3>
-            <p class="project-subtitle">Zero-Dependency TypeScript Monorepo on Node.js 24 — UPI Switch, Merchant Gateway &amp; PCI Vault, Consumer Risk Engine &amp; RBI Mandates</p>
-            <p class="project-description">
-              Production-grade, zero-external-runtime-dependency TypeScript monorepo implementing all four core rails of modern Indian payments infrastructure from first principles. Engineered around strict integer <code>paise</code> math, an append-only double-entry ledger with SQLite immutability triggers, cryptographic isolation, and 19 applied Fintech DSA modules.
-            </p>
-            <div class="fintech-rails-grid">
-              <div class="rail-tile">
-                <div class="rail-head">
-                  <span class="rail-num">Rail 01</span>
-                  <span class="rail-metric">1,270 TPS • p95 1.05ms</span>
-                </div>
-                <div class="rail-name">UPI Central Switch</div>
-                <div class="rail-desc">6-hop ISO 8583 pay flow, exactly-once debit under concurrency, DEBIT_UNKNOWN CHK probes, 0420 auto-reversals &amp; 6-class 3-way recon.</div>
-              </div>
-              <div class="rail-tile">
-                <div class="rail-head">
-                  <span class="rail-num">Rail 02</span>
-                  <span class="rail-metric">0 PAN Leaks • Smart Router</span>
-                </div>
-                <div class="rail-name">Gateway &amp; PCI Vault</div>
-                <div class="rail-desc">Juspay-style acquirer failover (technical 5xx/timeouts only), isolated AES-256-GCM token vault, signed webhooks (1m–24h backoff) &amp; T+1 payouts.</div>
-              </div>
-              <div class="rail-tile">
-                <div class="rail-head">
-                  <span class="rail-num">Rail 03</span>
-                  <span class="rail-metric">&lt;100ms • Ed25519 Bound</span>
-                </div>
-                <div class="rail-name">Consumer App &amp; Risk</div>
-                <div class="rail-desc">Ed25519 device binding, 24h takeover cooling cap, Honest Pending UX, 7-rule Real-Time Risk Engine with Shadow Mode diffing &amp; safe AST rules.</div>
-              </div>
-              <div class="rail-tile">
-                <div class="rail-head">
-                  <span class="rail-num">Rail 04</span>
-                  <span class="rail-metric">10k Cycles in 14.6ms</span>
-                </div>
-                <div class="rail-name">RBI Mandates &amp; Core</div>
-                <div class="rail-desc">UPI AutoPay &amp; e-NACH mandates, 24h pre-debit notice gate, kill-safe execution_key runner (0 duplicates), Day 1/3/7 dunning &amp; 19 Fintech DSA modules.</div>
-              </div>
-            </div>
-            <div class="project-footer">
-              <div class="tech-tags">
-                <span class="tech-tag">Node.js 24</span>
-                <span class="tech-tag">TypeScript</span>
-                <span class="tech-tag">node:sqlite</span>
-                <span class="tech-tag">ISO 8583</span>
-                <span class="tech-tag">Double-Entry Ledger</span>
-                <span class="tech-tag">AES-256-GCM PCI Vault</span>
-                <span class="tech-tag">Ed25519</span>
-                <span class="tech-tag">19 Fintech DSA Modules</span>
-              </div>
-              <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
-                <a href="https://github.com/shibildas/fintech" target="_blank" rel="noopener noreferrer" class="project-link">
-                  <span>Explore Fintech Repo</span>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <path d="M7 17L17 7M7 7h10v10" />
-                  </svg>
-                </a>
-                <a href="https://medium.com/@shibildas/inside-modern-payments-infrastructure-building-all-4-financial-rails-from-first-principles-070c43223de8" target="_blank" rel="noopener noreferrer" class="project-link">
-                  <span>Read Architecture Essay</span>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <path d="M7 17L17 7M7 7h10v10" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 2: RelayQueue -->
-          <article class="project-card featured" data-category="DISTRIBUTED" data-sound="hover">
-            <div class="project-top-bar">
-              <span class="project-badge">Flagship Open-Source System</span>
-              <span class="project-metrics">99.98% SLA • p99 Latency Telemetry</span>
-            </div>
-            <h3 class="project-title">RelayQueue</h3>
-            <p class="project-subtitle">High-Throughput Asynchronous Event Relay &amp; Webhook Gateway</p>
-            <p class="project-description">
-              Enterprise shock-absorber and asynchronous webhook gateway engineered for zero data-loss delivery. Features constant-time HMAC-SHA256 verification, Redis-backed idempotency deduplication, exponential backoff with Full Jitter, and 1-click Dead-Letter Queue (DLQ) replay.
-            </p>
-            <div class="arch-box">
-              <div class="arch-heading">Architectural Highlights</div>
-              <ul class="arch-list">
-                <li>Timing-safe cryptographic verification (crypto.timingSafeEqual) eliminating side-channel attacks</li>
-                <li>Full Jitter Exponential Backoff preventing thundering-herd retry storms on recovering downstream nodes</li>
-                <li>Pluggable dual storage engine: Upstash Redis distributed cluster + zero-config singleton fallback</li>
-                <li>Real-time Developer Cockpit tracking p50 / p95 / p99 latencies and live webhook simulation</li>
-              </ul>
-            </div>
-            <div class="project-footer">
-              <div class="tech-tags">
-                <span class="tech-tag">TypeScript</span>
-                <span class="tech-tag">Next.js 15</span>
-                <span class="tech-tag">Upstash Redis</span>
-                <span class="tech-tag">HMAC-SHA256</span>
-                <span class="tech-tag">Distributed Systems</span>
-                <span class="tech-tag">AbortController</span>
-              </div>
-              <a href="https://github.com/shibildas/RelayQueue" target="_blank" rel="noopener noreferrer" class="project-link">
-                <span>View Source on GitHub</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="M7 17L17 7M7 7h10v10" />
-                </svg>
-              </a>
-            </div>
-          </article>
-
-          <!-- Project 2: Distributed AMQP Message Bus -->
-          <article class="project-card featured" data-category="DISTRIBUTED" data-sound="hover">
-            <div class="project-top-bar">
-              <span class="project-badge">Packapeer Production Core</span>
-              <span class="project-metrics">2,800+ Daily Active Users • Zero Lost Events</span>
-            </div>
-            <h3 class="project-title">Distributed AMQP Message Bus</h3>
-            <p class="project-subtitle">Event-Driven Microservices &amp; Task Orchestration Core</p>
-            <p class="project-description">
-              Architected a distributed event-driven message bus using RabbitMQ (AMQP) with dedicated consumer microservices. Orchestrates asynchronous payment requests, student lifecycle state transitions, batch admission intakes, and scheduled task queues.
-            </p>
-            <div class="arch-box">
-              <div class="arch-heading">Architectural Highlights</div>
-              <ul class="arch-list">
-                <li>Decoupled producer/consumer topology using RabbitMQ topic and direct exchanges</li>
-                <li>Clean Architecture with Awilix Inversion of Control (IoC) dependency injection container</li>
-                <li>Dead-letter exchanges (DLX) and resilient retry policies for transient downstream failures</li>
-                <li>Structured observability and correlation-ID tracing with Winston logging</li>
-              </ul>
-            </div>
-            <div class="project-footer">
-              <div class="tech-tags">
-                <span class="tech-tag">RabbitMQ (AMQP)</span>
-                <span class="tech-tag">TypeScript</span>
-                <span class="tech-tag">Node.js</span>
-                <span class="tech-tag">Awilix (IoC)</span>
-                <span class="tech-tag">PostgreSQL</span>
-                <span class="tech-tag">Docker</span>
-                <span class="tech-tag">Winston</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 3: Automated Payment & Invoicing Engine -->
-          <article class="project-card" data-category="FINTECH" data-sound="hover">
-            <div class="project-top-bar">
-              <span class="project-badge">Mission-Critical FinTech</span>
-              <span class="project-metrics">₹1–3 Cr / Month • ~1,000 Auto-Invoices/mo</span>
-            </div>
-            <h3 class="project-title">Automated Payment &amp; Invoicing Engine</h3>
-            <p class="project-subtitle">High-Volume Financial Processing &amp; Tax Reconciliation</p>
-            <p class="project-description">
-              Architected end-to-end automated payment processing integrated with HDFC SmartGateway, handling ₹1–3 Crore in monthly transaction volume with zero payment leakage and instantaneous reconciliation.
-            </p>
-            <div class="arch-box">
-              <div class="arch-heading">Architectural Highlights</div>
-              <ul class="arch-list">
-                <li>Idempotent webhook reconciliation ensuring zero duplicate charges or dropped state updates</li>
-                <li>Automated generation and dispatch of ~1,000 monthly facilitation tax invoices</li>
-                <li>Reduced manual admission verification turnaround from 2 days to instantaneous real-time</li>
-                <li>Strict ACID database transaction boundaries with Liquibase schema governance</li>
-              </ul>
-            </div>
-            <div class="project-footer">
-              <div class="tech-tags">
-                <span class="tech-tag">HDFC SmartGateway</span>
-                <span class="tech-tag">Node.js</span>
-                <span class="tech-tag">TypeScript</span>
-                <span class="tech-tag">PostgreSQL</span>
-                <span class="tech-tag">Liquibase</span>
-                <span class="tech-tag">Redis</span>
-                <span class="tech-tag">REST APIs</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 4: Reviewer Evaluation Platform -->
-          <article class="project-card" data-category="FULLSTACK" data-sound="hover">
-            <div class="project-top-bar">
-              <span class="project-badge">High-Concurrency Platform</span>
-              <span class="project-metrics">Multi-Campus Scale • Real-Time Sync</span>
-            </div>
-            <h3 class="project-title">High-Throughput Reviewer Evaluation Platform</h3>
-            <p class="project-subtitle">Multi-Campus Technical Assessment &amp; GraphQL Engine</p>
-            <p class="project-description">
-              Built a high-throughput technical evaluation and grading platform enabling senior reviewers to conduct live assessments, automated rubric scoring, and cohort analytics across multiple campuses.
-            </p>
-            <div class="arch-box">
-              <div class="arch-heading">Architectural Highlights</div>
-              <ul class="arch-list">
-                <li>High-performance GraphQL API layer powered by PostGraphile and PostgreSQL</li>
-                <li>Reactive state management with Redux Toolkit for complex real-time evaluation workflows</li>
-                <li>Integrated real-time support engine with WebSockets (Socket.IO) and AWS S3 presigned media uploads</li>
-              </ul>
-            </div>
-            <div class="project-footer">
-              <div class="tech-tags">
-                <span class="tech-tag">TypeScript</span>
-                <span class="tech-tag">React.js</span>
-                <span class="tech-tag">Redux Toolkit</span>
-                <span class="tech-tag">PostGraphile (GraphQL)</span>
-                <span class="tech-tag">PostgreSQL</span>
-                <span class="tech-tag">Socket.IO</span>
-                <span class="tech-tag">AWS S3</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         PUBLISHED TECHNICAL ARTICLES (MEDIUM)
-         ========================================================================= -->
-    <section id="publications" class="section publications-section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="badge badge-indigo">THOUGHT LEADERSHIP &amp; SYSTEM DESIGN</span>
-            <h2 class="section-title">
-              Published <span class="gradient-text">Engineering Papers</span>
-            </h2>
-            <p class="section-desc">
-              Deep-dive technical guides on payments infrastructure, microservices patterns (Saga, CQRS, API Composition), deployment strategies, concurrency, and API gateways.
-            </p>
-          </div>
-
-          <a href="https://medium.com/@shibildas" target="_blank" rel="noopener noreferrer" class="btn-outline" data-sound="hover">
-            <span>View All on Medium</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M7 17L17 7M7 7h10v10" />
-            </svg>
-          </a>
-        </div>
-
-        <div class="articles-grid">
-          <a href="https://medium.com/@shibildas/inside-modern-payments-infrastructure-building-all-4-financial-rails-from-first-principles-070c43223de8" target="_blank" rel="noopener noreferrer" class="article-card featured-paper" data-sound="hover">
-            <div class="article-meta">
-              <span class="article-cat">FinTech &amp; Payments Architecture</span>
-              <span class="article-time">10 min read</span>
-            </div>
-            <h3 class="article-title">Inside Modern Payments Infrastructure: Building All 4 Financial Rails From First Principles</h3>
-            <p class="article-summary">
-              Guaranteeing zero-sum double-entry ledger invariants when networks drop, acquirers crash, fraudsters probe, and billing workers get SIGKILLed mid-flight across UPI Switch, Merchant Gateway, Consumer Risk Engine, and RBI Mandates.
-            </p>
-            <div class="article-topics">
-              <span class="topic-pill">Payments</span>
-              <span class="topic-pill">Double-Entry Ledger</span>
-              <span class="topic-pill">ISO 8583</span>
-              <span class="topic-pill">PCI Vault</span>
-              <span class="topic-pill">FinTech</span>
-            </div>
-            <div class="article-cta">
-              <span>Read Technical Guide on Medium</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </div>
-          </a>
-
-          <a href="https://medium.com/@shibildas/api-composition-explained-how-microservices-fake-an-sql-join-and-when-it-breaks-60a12387e239" target="_blank" rel="noopener noreferrer" class="article-card" data-sound="hover">
-            <div class="article-meta">
-              <span class="article-cat">Microservices &amp; API Design</span>
-              <span class="article-time">6 min read</span>
-            </div>
-            <h3 class="article-title">API Composition Explained: How Microservices Fake an SQL Join (And When It Breaks)</h3>
-            <p class="article-summary">
-              How a single incoming request fans out across independent microservice databases and merges payloads in memory to fake an SQL join—and where latency amplification, partial failures, and the N+1 trap break down at scale.
-            </p>
-            <div class="article-topics">
-              <span class="topic-pill">API Composition</span>
-              <span class="topic-pill">Microservices</span>
-              <span class="topic-pill">Fan-Out</span>
-              <span class="topic-pill">BFF Pattern</span>
-              <span class="topic-pill">System Design</span>
-            </div>
-            <div class="article-cta">
-              <span>Read Technical Guide on Medium</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </div>
-          </a>
-
-          <a href="https://medium.com/@shibildas/the-saga-pattern-explained-how-microservices-survive-distributed-failures-5d9fd1138f93" target="_blank" rel="noopener noreferrer" class="article-card" data-sound="hover">
-            <div class="article-meta">
-              <span class="article-cat">Distributed Transactions</span>
-              <span class="article-time">6 min read</span>
-            </div>
-            <h3 class="article-title">The Saga Pattern Explained: How Microservices Survive Distributed Failures</h3>
-            <p class="article-summary">
-              Moving to database-per-service quietly deletes your ACID ROLLBACK button. Explores how choreography and orchestration Sagas balance forward steps with backward compensating transactions to survive distributed failures without corrupting data.
-            </p>
-            <div class="article-topics">
-              <span class="topic-pill">Saga Pattern</span>
-              <span class="topic-pill">Distributed Systems</span>
-              <span class="topic-pill">Compensating Actions</span>
-              <span class="topic-pill">Microservices</span>
-              <span class="topic-pill">Resilience</span>
-            </div>
-            <div class="article-cta">
-              <span>Read Technical Guide on Medium</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </div>
-          </a>
-
-          <a href="https://medium.com/@shibildas/cqrs-explained-from-first-principles-how-a-sales-dashboard-goes-from-11-seconds-to-3-milliseconds-42ae2f39f4ae" target="_blank" rel="noopener noreferrer" class="article-card" data-sound="hover">
-            <div class="article-meta">
-              <span class="article-cat">Data Architecture &amp; Scaling</span>
-              <span class="article-time">9 min read</span>
-            </div>
-            <h3 class="article-title">CQRS Explained From First Principles: How a Sales Dashboard Goes From 11 Seconds to 3 Milliseconds</h3>
-            <p class="article-summary">
-              Why high-traffic systems separate write paths from read projections—eliminating lock contention and heavy analytical joins during 20x traffic spikes without hype, jargon, or unnecessary microservices.
-            </p>
-            <div class="article-topics">
-              <span class="topic-pill">CQRS</span>
-              <span class="topic-pill">Read Projections</span>
-              <span class="topic-pill">Query Optimization</span>
-              <span class="topic-pill">Distributed Systems</span>
-              <span class="topic-pill">Backend</span>
-            </div>
-            <div class="article-cta">
-              <span>Read Technical Guide on Medium</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </div>
-          </a>
-
-          <a href="https://medium.com/@shibildas/6-software-deployment-strategies-every-engineer-should-know-45f3048d98fc" target="_blank" rel="noopener noreferrer" class="article-card" data-sound="hover">
-            <div class="article-meta">
-              <span class="article-cat">Release Engineering &amp; DevOps</span>
-              <span class="article-time">8 min read</span>
-            </div>
-            <h3 class="article-title">6 Software Deployment Strategies Every Engineer Should Know</h3>
-            <p class="article-summary">
-              Six ways to route live production traffic when shipping a new release—comparing Recreate, Rolling, Blue-Green, Canary, Shadow, and A/B Testing strategies across blast radius, rollback speed, and operational risk.
-            </p>
-            <div class="article-topics">
-              <span class="topic-pill">Blue-Green</span>
-              <span class="topic-pill">Canary Releases</span>
-              <span class="topic-pill">Rolling Deploy</span>
-              <span class="topic-pill">Shadow Traffic</span>
-              <span class="topic-pill">DevOps</span>
-            </div>
-            <div class="article-cta">
-              <span>Read Technical Guide on Medium</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </div>
-          </a>
-
-          <a href="https://medium.com/@shibildas/8-unwritten-laws-of-clean-rest-api-design-fda9b06b26d6" target="_blank" rel="noopener noreferrer" class="article-card" data-sound="hover">
-            <div class="article-meta">
-              <span class="article-cat">API Design &amp; Engineering Standards</span>
-              <span class="article-time">5 min read</span>
-            </div>
-            <h3 class="article-title">8 Unwritten Laws of Clean REST API Design</h3>
-            <p class="article-summary">
-              How to design intuitive, predictable REST APIs that developers can use without fighting documentation—covering resource naming, HTTP semantics, status codes, versioning, and enforcing consistency with an AI review skill.
-            </p>
-            <div class="article-topics">
-              <span class="topic-pill">REST API</span>
-              <span class="topic-pill">API Design</span>
-              <span class="topic-pill">HTTP Semantics</span>
-              <span class="topic-pill">Versioning</span>
-              <span class="topic-pill">Best Practices</span>
-            </div>
-            <div class="article-cta">
-              <span>Read Technical Guide on Medium</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </div>
-          </a>
-
-          <a href="https://medium.com/@shibildas/concurrency-made-easy-a-system-design-guide-93c7b02f88b9" target="_blank" rel="noopener noreferrer" class="article-card" data-sound="hover">
-            <div class="article-meta">
-              <span class="article-cat">System Design &amp; Concurrency</span>
-              <span class="article-time">7 min read</span>
-            </div>
-            <h3 class="article-title">Concurrency Made Easy: A System Design Guide</h3>
-            <p class="article-summary">
-              An architectural deep-dive into mastering concurrency in distributed systems—covering multithreading models, race conditions, atomic operations, deadlock avoidance, optimistic vs. pessimistic locking, and patterns for handling massive concurrent spikes.
-            </p>
-            <div class="article-topics">
-              <span class="topic-pill">Concurrency</span>
-              <span class="topic-pill">Distributed Locks</span>
-              <span class="topic-pill">Race Conditions</span>
-              <span class="topic-pill">Thread Safety</span>
-              <span class="topic-pill">System Design</span>
-            </div>
-            <div class="article-cta">
-              <span>Read Technical Guide on Medium</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </div>
-          </a>
-
-          <a href="https://medium.com/@shibildas/the-internets-secret-languages-exploring-communication-protocols-c8caf80956e4" target="_blank" rel="noopener noreferrer" class="article-card" data-sound="hover">
-            <div class="article-meta">
-              <span class="article-cat">Network Engineering &amp; Protocols</span>
-              <span class="article-time">6 min read</span>
-            </div>
-            <h3 class="article-title">The Internet’s Secret Languages: Exploring Communication Protocols</h3>
-            <p class="article-summary">
-              A rigorous comparative analysis of modern communication protocols powering distributed applications: stateless HTTP/REST, persistent full-duplex WebSockets, binary serialization in gRPC (HTTP/2), and enterprise message brokers (AMQP / MQTT).
-            </p>
-            <div class="article-topics">
-              <span class="topic-pill">HTTP/2</span>
-              <span class="topic-pill">WebSockets</span>
-              <span class="topic-pill">gRPC</span>
-              <span class="topic-pill">AMQP (RabbitMQ)</span>
-              <span class="topic-pill">MQTT</span>
-              <span class="topic-pill">Network Architecture</span>
-            </div>
-            <div class="article-cta">
-              <span>Read Technical Guide on Medium</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </div>
-          </a>
-
-          <a href="https://medium.com/@shibildas/streamlining-microservices-with-krakend-the-power-of-api-gateways-for-modern-applications-159fe1d89e50" target="_blank" rel="noopener noreferrer" class="article-card" data-sound="hover">
-            <div class="article-meta">
-              <span class="article-cat">Microservices &amp; API Gateways</span>
-              <span class="article-time">6 min read</span>
-            </div>
-            <h3 class="article-title">Streamlining Microservices with KrakenD: The Power of API Gateways</h3>
-            <p class="article-summary">
-              Production blueprint on deploying stateless KrakenD API Gateways in high-scale microservices architectures. Examines endpoint aggregation, Backend-for-Frontend (BFF) decoupling, rate limiting, and shielding internal services from cascading failures.
-            </p>
-            <div class="article-topics">
-              <span class="topic-pill">KrakenD</span>
-              <span class="topic-pill">API Gateway</span>
-              <span class="topic-pill">Microservices</span>
-              <span class="topic-pill">BFF Pattern</span>
-              <span class="topic-pill">Rate Limiting</span>
-            </div>
-            <div class="article-cta">
-              <span>Read Technical Guide on Medium</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         LEADERSHIP & CAREER PROGRESSION TIMELINE
-         ========================================================================= -->
-    <section id="experience" class="section experience-section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="badge">CAREER TRAJECTORY</span>
-            <h2 class="section-title">
-              Engineering Leadership &amp; <span class="gradient-text">Impact Timeline</span>
-            </h2>
-            <p class="section-desc">
-              Rapid progression from Junior Engineer to Senior Engineer to Lead Software Engineer directing a 21-member organization.
-            </p>
-          </div>
-        </div>
-
-        <div class="timeline">
-          <div class="timeline-item current" data-sound="hover">
-            <div class="timeline-marker"><span class="marker-core"></span></div>
-            <div class="timeline-card">
-              <div class="timeline-header">
-                <div>
-                  <span class="role-badge">Current Role • Managing 21 Engineers</span>
-                  <h3 class="role-title">Lead Software Engineer</h3>
-                  <div class="role-company">
-                    <strong>Packapeer Academy Private Limited</strong>
-                    <span>•</span>
-                    <span>Bengaluru, Karnataka</span>
-                  </div>
-                </div>
-                <div class="role-period">Oct 2025 – Present</div>
-              </div>
-              <ul class="role-highlights">
-                <li>Own architecture and technical delivery across backend microservices, KrakenD API gateway integrations, and full-stack web applications supporting 2,500–2,800 active daily students/staff and 10,000+ daily web visitors.</li>
-                <li>Provide direct people management for a 21-member cross-functional engineering team, driving technical mentorship, performance evaluations, Liquibase database standards, and AWS cloud governance.</li>
-                <li>Architected a distributed event-driven message bus using RabbitMQ (AMQP) with dedicated consumer microservices, orchestrating asynchronous payment requests, student lifecycle state transitions, batch admission intakes, and task queues with resilient retry policies.</li>
-                <li>Champion AI prompt-driven development (Cursor, LLMs), cutting development lead time by 35%, eliminating repetitive engineering boilerplate, and enabling 2x higher deployment frequency.</li>
-              </ul>
-              <div class="role-stack">
-                <span class="tech-tag">TypeScript</span>
-                <span class="tech-tag">Node.js</span>
-                <span class="tech-tag">React</span>
-                <span class="tech-tag">RabbitMQ</span>
-                <span class="tech-tag">KrakenD</span>
-                <span class="tech-tag">PostgreSQL</span>
-                <span class="tech-tag">Redis</span>
-                <span class="tech-tag">Liquibase</span>
-                <span class="tech-tag">AWS</span>
-                <span class="tech-tag">Docker</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="timeline-item" data-sound="hover">
-            <div class="timeline-marker"><span class="marker-core"></span></div>
-            <div class="timeline-card">
-              <div class="timeline-header">
-                <div>
-                  <span class="role-badge">Promoted in 12 Months</span>
-                  <h3 class="role-title">Senior Software Engineer</h3>
-                  <div class="role-company">
-                    <strong>Packapeer Academy Private Limited</strong>
-                    <span>•</span>
-                    <span>Bengaluru, Karnataka</span>
-                  </div>
-                </div>
-                <div class="role-period">Aug 2024 – Oct 2025</div>
-              </div>
-              <ul class="role-highlights">
-                <li>Architected automated payment processing with HDFC SmartGateway, processing ₹1–3 Cr in monthly transaction volume with zero payment leakage, and automated ~1,000 monthly facilitation invoices.</li>
-                <li>Engineered automated admission onboarding and verification pipelines, cutting manual verification turnaround time from 2 days to instantaneous.</li>
-                <li>Built high-throughput reviewer evaluation platforms using TypeScript, React, Redux Toolkit, PostGraphile (GraphQL), and PostgreSQL, scaling weekly student assessments across multiple campuses.</li>
-                <li>Developed a real-time support platform featuring WebSockets, Redis caching, and AWS S3 presigned uploads to handle high-concurrency student query routing and media processing.</li>
-              </ul>
-              <div class="role-stack">
-                <span class="tech-tag">HDFC SmartGateway</span>
-                <span class="tech-tag">TypeScript</span>
-                <span class="tech-tag">React</span>
-                <span class="tech-tag">Redux Toolkit</span>
-                <span class="tech-tag">PostGraphile</span>
-                <span class="tech-tag">PostgreSQL</span>
-                <span class="tech-tag">Redis</span>
-                <span class="tech-tag">WebSockets</span>
-                <span class="tech-tag">AWS S3</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="timeline-item" data-sound="hover">
-            <div class="timeline-marker"><span class="marker-core"></span></div>
-            <div class="timeline-card">
-              <div class="timeline-header">
-                <div>
-                  <span class="role-badge">Core Full-Stack Foundation</span>
-                  <h3 class="role-title">Junior Software Engineer</h3>
-                  <div class="role-company">
-                    <strong>Packapeer Academy Private Limited</strong>
-                    <span>•</span>
-                    <span>Bengaluru, Karnataka</span>
-                  </div>
-                </div>
-                <div class="role-period">Aug 2023 – Aug 2024</div>
-              </div>
-              <ul class="role-highlights">
-                <li>Developed modular, responsive React components and Node.js/Express REST APIs; digitized manual record-keeping into automated management dashboards while resolving critical production bugs.</li>
-              </ul>
-              <div class="role-stack">
-                <span class="tech-tag">React.js</span>
-                <span class="tech-tag">Node.js</span>
-                <span class="tech-tag">Express.js</span>
-                <span class="tech-tag">REST APIs</span>
-                <span class="tech-tag">MongoDB</span>
-                <span class="tech-tag">PostgreSQL</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="timeline-item" data-sound="hover">
-            <div class="timeline-marker"><span class="marker-core"></span></div>
-            <div class="timeline-card">
-              <div class="timeline-header">
-                <div>
-                  <span class="role-badge">Contract Delivery</span>
-                  <h3 class="role-title">Front-End Developer (Contract)</h3>
-                  <div class="role-company">
-                    <strong>MAKBIG</strong>
-                    <span>•</span>
-                    <span>Remote</span>
-                  </div>
-                </div>
-                <div class="role-period">Jul 2023 – Aug 2023</div>
-              </div>
-              <ul class="role-highlights">
-                <li>Collaborated on a 1-month contract to engineer responsive UI views from Figma specifications and refactored real-time chat components in React, resolving state synchronization and mobile viewport bugs.</li>
-              </ul>
-              <div class="role-stack">
-                <span class="tech-tag">React.js</span>
-                <span class="tech-tag">JavaScript (ES6+)</span>
-                <span class="tech-tag">CSS3</span>
-                <span class="tech-tag">Figma</span>
-                <span class="tech-tag">Real-Time Chat</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         TECHNICAL REPERTOIRE MATRIX
-         ========================================================================= -->
-    <section id="skills" class="section skills-section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="badge badge-cyan">SYSTEM CAPABILITIES</span>
-            <h2 class="section-title">
-              Full-Spectrum <span class="gradient-text">Technical Repertoire</span>
-            </h2>
-            <p class="section-desc">
-              Deep expertise across distributed backend engineering, message brokers, modern reactive frontends, and cloud governance.
-            </p>
-          </div>
-        </div>
-
-        <div class="skills-grid">
-          <div class="skill-group-card fintech-spotlight" data-sound="hover">
-            <div class="skill-group-header">
-              <div>
-                <h3 class="group-title">Payments &amp; FinTech Infrastructure</h3>
-                <p class="group-subtitle">First-principles financial rails, zero-sum ledgers &amp; high-volume reconciliation</p>
-              </div>
-              <span class="group-badge">Flagship Domain • 6 Core Areas</span>
-            </div>
-            <div class="skill-bars">
-              <div class="skill-item">
-                <div class="skill-info"><span>Double-Entry Ledgers, Integer Paise Math &amp; T+1 Settlement</span><div class="skill-meta"><span class="skill-tag">Zero-Sum</span><span class="skill-pct">97%</span></div></div>
-                <div class="skill-track"><div class="skill-fill" style="width:97%"></div></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info"><span>UPI Central Switch, ISO 8583 &amp; 3-Way Reconciliation</span><div class="skill-meta"><span class="skill-tag">1,270 TPS</span><span class="skill-pct">95%</span></div></div>
-                <div class="skill-track"><div class="skill-fill" style="width:95%"></div></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info"><span>Payment Gateways, Smart Acquirer Routing &amp; AES-256-GCM PCI Vault</span><div class="skill-meta"><span class="skill-tag">0 PAN Leaks</span><span class="skill-pct">96%</span></div></div>
-                <div class="skill-track"><div class="skill-fill" style="width:96%"></div></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info"><span>Real-Time Risk Engines, Ed25519 Device Binding &amp; AST Rules</span><div class="skill-meta"><span class="skill-tag">&lt;100ms</span><span class="skill-pct">94%</span></div></div>
-                <div class="skill-track"><div class="skill-fill" style="width:94%"></div></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info"><span>RBI Mandates (UPI AutoPay, e-NACH), Proration &amp; Dunning</span><div class="skill-meta"><span class="skill-tag">Kill-Safe</span><span class="skill-pct">95%</span></div></div>
-                <div class="skill-track"><div class="skill-fill" style="width:95%"></div></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info"><span>Production Gateways (HDFC SmartGateway, Razorpay, PayPal)</span><div class="skill-meta"><span class="skill-tag">₹1–3 Cr/mo</span><span class="skill-pct">96%</span></div></div>
-                <div class="skill-track"><div class="skill-fill" style="width:96%"></div></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="skill-group-card" data-sound="hover">
-            <div class="skill-group-header">
-              <div>
-                <h3 class="group-title">Architecture &amp; System Design</h3>
-                <p class="group-subtitle">High-availability distributed topologies</p>
-              </div>
-              <span class="group-badge">5 Core Areas</span>
-            </div>
-            <div class="skill-bars">
-              <div class="skill-item">
-                <div class="skill-info"><span>Microservices &amp; Event-Driven Architecture (EDA)</span><div class="skill-meta"><span class="skill-tag">Core</span><span class="skill-pct">96%</span></div></div>
-                <div class="skill-track"><div class="skill-fill" style="width:96%"></div></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info"><span>System Design (HLD / LLD) &amp; Concurrency</span><div class="skill-meta"><span class="skill-tag">Author</span><span class="skill-pct">94%</span></div></div>
-                <div class="skill-track"><div class="skill-fill" style="width:94%"></div></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info"><span>KrakenD API Gateway &amp; BFF Pattern</span><div class="skill-meta"><span class="skill-pct">92%</span></div></div>
-                <div class="skill-track"><div class="skill-fill" style="width:92%"></div></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info"><span>Clean Architecture, DDD &amp; Awilix (IoC / DI)</span><div class="skill-meta"><span class="skill-pct">95%</span></div></div>
-                <div class="skill-track"><div class="skill-fill" style="width:95%"></div></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info"><span>Database Modeling &amp; In-Memory Caching</span><div class="skill-meta"><span class="skill-pct">93%</span></div></div>
-                <div class="skill-track"><div class="skill-fill" style="width:93%"></div></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="skill-group-card" data-sound="hover">
-            <div class="skill-group-header">
-              <div>
-                <h3 class="group-title">Distributed Backend &amp; Messaging</h3>
-                <p class="group-subtitle">Asynchronous brokers &amp; low-latency APIs</p>
-              </div>
-              <span class="group-badge">5 Core Areas</span>
-            </div>
-            <div class="skill-bars">
-              <div class="skill-item">
-                <div class="skill-info"><span>Node.js &amp; Express.js</span><div class="skill-meta"><span class="skill-tag">Primary</span><span class="skill-pct">96%</span></div></div>
-                <div class="skill-track"><div class="skill-fill" style="width:96%"></div></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info"><span>RabbitMQ (AMQP) Message Bus</span><div class="skill-meta"><span class="skill-tag">Production</span><span class="skill-pct">95%</span></div></div>
-                <div class="skill-track"><div class="skill-fill" style="width:95%"></div></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info"><span>WebSockets (Socket.IO) &amp; SSE</span><div class="skill-meta"><span class="skill-pct">92%</span></div></div>
-                <div class="skill-track"><div class="skill-fill" style="width:92%"></div></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info"><span>PostGraphile (GraphQL) &amp; REST APIs</span><div class="skill-meta"><span class="skill-pct">91%</span></div></div>
-                <div class="skill-track"><div class="skill-fill" style="width:91%"></div></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info"><span>HMAC-SHA256 &amp; Idempotency Engines</span><div class="skill-meta"><span class="skill-pct">94%</span></div></div>
-                <div class="skill-track"><div class="skill-fill" style="width:94%"></div></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="skill-group-card" data-sound="hover">
-            <div class="skill-group-header">
-              <div>
-                <h3 class="group-title">Frontend &amp; Modern Web</h3>
-                <p class="group-subtitle">Reactive, type-safe Atomic UI systems</p>
-              </div>
-              <span class="group-badge">5 Core Areas</span>
-            </div>
-            <div class="skill-bars">
-              <div class="skill-item">
-                <div class="skill-info"><span>TypeScript &amp; JavaScript (ES6+)</span><div class="skill-meta"><span class="skill-tag">Strict</span><span class="skill-pct">96%</span></div></div>
-                <div class="skill-track"><div class="skill-fill" style="width:96%"></div></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info"><span>React.js &amp; Next.js App Router</span><div class="skill-meta"><span class="skill-pct">95%</span></div></div>
-                <div class="skill-track"><div class="skill-fill" style="width:95%"></div></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info"><span>Angular (Signals, Standalone, DDD + Atomic)</span><div class="skill-meta"><span class="skill-pct">92%</span></div></div>
-                <div class="skill-track"><div class="skill-fill" style="width:92%"></div></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info"><span>Redux Toolkit &amp; State Synchronization</span><div class="skill-meta"><span class="skill-pct">93%</span></div></div>
-                <div class="skill-track"><div class="skill-fill" style="width:93%"></div></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info"><span>HTML5, SCSS &amp; Bespoke Design Systems</span><div class="skill-meta"><span class="skill-pct">94%</span></div></div>
-                <div class="skill-track"><div class="skill-fill" style="width:94%"></div></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="skill-group-card" data-sound="hover">
-            <div class="skill-group-header">
-              <div>
-                <h3 class="group-title">Databases, Cloud &amp; AI Velocity</h3>
-                <p class="group-subtitle">Zero-defect storage, DevOps &amp; FinTech</p>
-              </div>
-              <span class="group-badge">5 Core Areas</span>
-            </div>
-            <div class="skill-bars">
-              <div class="skill-item">
-                <div class="skill-info"><span>PostgreSQL, Prisma ORM &amp; MongoDB</span><div class="skill-meta"><span class="skill-pct">94%</span></div></div>
-                <div class="skill-track"><div class="skill-fill" style="width:94%"></div></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info"><span>Redis (Caching, Locks &amp; Streams)</span><div class="skill-meta"><span class="skill-pct">93%</span></div></div>
-                <div class="skill-track"><div class="skill-fill" style="width:93%"></div></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info"><span>Liquibase Migrations, Docker &amp; AWS (S3, Secrets)</span><div class="skill-meta"><span class="skill-pct">90%</span></div></div>
-                <div class="skill-track"><div class="skill-fill" style="width:90%"></div></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info"><span>HDFC SmartGateway, Razorpay &amp; PayPal</span><div class="skill-meta"><span class="skill-tag">₹1-3 Cr/mo</span><span class="skill-pct">96%</span></div></div>
-                <div class="skill-track"><div class="skill-fill" style="width:96%"></div></div>
-              </div>
-              <div class="skill-item">
-                <div class="skill-info"><span>AI Prompt-Driven Workflows (Cursor, LLMs)</span><div class="skill-meta"><span class="skill-tag">+35% Speed</span><span class="skill-pct">98%</span></div></div>
-                <div class="skill-track"><div class="skill-fill" style="width:98%"></div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         EDUCATION & EXECUTIVE CONTACT
-         ========================================================================= -->
-    <section id="contact" class="section contact-section">
-      <div class="container">
-        <div class="education-strip">
-          <div class="edu-card" data-sound="hover">
-            <div class="edu-top">
-              <span class="edu-period">Sep 2022 – Jul 2023</span>
-              <span class="edu-loc">Calicut, Kerala</span>
-            </div>
-            <h3 class="edu-degree">Intensive Full-Stack Software Engineering (MERN &amp; Distributed Systems)</h3>
-            <div class="edu-inst">Packapeer Academy (Brototype)</div>
-            <p class="edu-detail">Built production-scale web applications, data structures &amp; algorithms, and system design foundations.</p>
-          </div>
-
-          <div class="edu-card" data-sound="hover">
-            <div class="edu-top">
-              <span class="edu-period">2009 – 2013</span>
-              <span class="edu-loc">Coimbatore, Tamil Nadu</span>
-            </div>
-            <h3 class="edu-degree">Bachelor of Engineering (B.E.) in Mechanical Engineering</h3>
-            <div class="edu-inst">SVS College of Engineering</div>
-            <p class="edu-detail">Strong quantitative foundation in systems engineering, thermodynamics, and analytical problem-solving.</p>
-          </div>
-        </div>
-
-        <div class="contact-cta-card">
-          <div class="contact-content">
-            <span class="badge">INITIATE CONNECTION</span>
-            <h2 class="contact-heading">
-              Ready to Architect <span class="gradient-text">High-Scale Systems Together?</span>
-            </h2>
-            <p class="contact-sub">
-              Available for Lead Software Engineer, Staff Engineer, and Distributed Systems Architecture opportunities in Bengaluru or Remote/Hybrid.
-            </p>
-
-            <div class="contact-direct-grid">
-              <a href="mailto:shibildas@gmail.com" class="contact-pill" data-sound="hover">
-                <span class="pill-label">EMAIL DIRECT</span>
-                <span class="pill-value">shibildas@gmail.com</span>
-              </a>
-              <a href="tel:+919633450878" class="contact-pill" data-sound="hover">
-                <span class="pill-label">PHONE / WHATSAPP</span>
-                <span class="pill-value">+91 9633450878</span>
-              </a>
-              <a href="https://www.linkedin.com/in/shibil-dev/" target="_blank" rel="noopener noreferrer" class="contact-pill" data-sound="hover">
-                <span class="pill-label">LINKEDIN</span>
-                <span class="pill-value">linkedin.com/in/shibil-dev</span>
-              </a>
-              <a href="https://github.com/shibildas" target="_blank" rel="noopener noreferrer" class="contact-pill" data-sound="hover">
-                <span class="pill-label">GITHUB</span>
-                <span class="pill-value">github.com/shibildas</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-left">
-        <span class="footer-brand">SHIBIL DAS T P</span>
-        <span class="footer-copy"> • “Engineering systems that scale.” • Domain-Driven &amp; Atomic Portfolio UI</span>
-      </div>
-      <div class="footer-right">
-        <button type="button" id="footerCliBtn" class="footer-cmd">
-          Press <kbd>⌘K</kbd> for Interactive Terminal
-        </button>
-      </div>
+<section aria-labelledby="proof-h">
+  <div class="wrap">
+    <h2 class="sec" id="proof-h">What I have shipped</h2>
+    <div class="proof">
+      <div><b>INR 1–3 crore / month</b><p>through the payment and billing engine I architected and owned on HDFC SmartGateway.</p></div>
+      <div><b>0 duplicate debits</b><p>under bursts of 5× concurrent duplicate requests in my open-source payments stack.</p></div>
+      <div><b>21 engineers</b><p>led as Lead Software Engineer, after promotion from Junior to Lead in two years.</p></div>
+      <div><b>113 tests in CI</b><p>across 36 suites, with typecheck, lint and Playwright on every push.</p></div>
     </div>
-  </footer>
+  </div>
+</section>
 
-  <!-- =========================================================================
-       INTERACTIVE COMMAND PALETTE / TERMINAL DRAWER (Ctrl + K)
-       ========================================================================= -->
-  <div id="terminalBackdrop" class="terminal-backdrop">
-    <div class="terminal-modal" id="terminalModal">
-      <div class="terminal-header">
-        <div class="window-dots">
-          <span id="termDotClose" style="cursor:pointer"></span>
-          <span></span>
-          <span></span>
+<section id="stack" aria-labelledby="stack-h">
+  <div class="wrap">
+    <h2 class="sec" id="stack-h">An open-source payments stack, built from first principles</h2>
+    <p class="sec-lede">Four connected services that model Indian payment rails end to end, in TypeScript on Node.js 24 and PostgreSQL. Banks, acquirers and networks are simulators; the money logic is real and every guarantee below has a test that proves it.</p>
+    <div class="flag">
+      <figure class="diagram" style="margin:0">
+        <svg viewBox="0 0 520 420" role="img" aria-labelledby="dg-t">
+          <title id="dg-t">Architecture: consumer app, payment gateway, UPI switch and mandates services, each with its own PostgreSQL schema, writing to a shared double-entry ledger; card vault isolated in its own database.</title>
+          <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4A5672"/></marker></defs>
+          <g font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#14213D">
+            <rect x="20" y="20" width="200" height="64" rx="8" fill="#fff" stroke="#14213D" stroke-width="1.5"/>
+            <text x="36" y="46" font-weight="600">Consumer UPI app</text><text x="36" y="66" fill="#4A5672" font-size="12">device binding · risk engine</text>
+            <rect x="300" y="20" width="200" height="64" rx="8" fill="#fff" stroke="#14213D" stroke-width="1.5"/>
+            <text x="316" y="46" font-weight="600">Payment gateway</text><text x="316" y="66" fill="#4A5672" font-size="12">orders · routing · webhooks</text>
+            <rect x="20" y="150" width="200" height="64" rx="8" fill="#fff" stroke="#14213D" stroke-width="1.5"/>
+            <text x="36" y="176" font-weight="600">UPI-style switch</text><text x="36" y="196" fill="#4A5672" font-size="12">ISO 8583 · reversals · recon</text>
+            <rect x="300" y="150" width="200" height="64" rx="8" fill="#fff" stroke="#14213D" stroke-width="1.5"/>
+            <text x="316" y="176" font-weight="600">Mandates &amp; billing</text><text x="316" y="196" fill="#4A5672" font-size="12">AutoPay · e-NACH · dunning</text>
+            <rect x="300" y="300" width="200" height="64" rx="8" fill="#F4F6F9" stroke="#B3261E" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <text x="316" y="326" font-weight="600">Card token vault</text><text x="316" y="346" fill="#4A5672" font-size="12">AES-256-GCM · own database</text>
+            <rect x="20" y="300" width="200" height="64" rx="8" fill="#EAF4EF" stroke="#0E7A5A" stroke-width="1.5"/>
+            <text x="36" y="326" font-weight="600">Double-entry ledger</text><text x="36" y="346" fill="#4A5672" font-size="12">append-only · integer paise</text>
+            <path d="M220 52H296" stroke="#4A5672" stroke-width="1.4" marker-end="url(#ar)"/>
+            <path d="M120 84V146" stroke="#4A5672" stroke-width="1.4" marker-end="url(#ar)"/>
+            <path d="M400 84V146" stroke="#4A5672" stroke-width="1.4" marker-end="url(#ar)" stroke-dasharray="4 3"/>
+            <path d="M120 214V296" stroke="#0E7A5A" stroke-width="1.6" marker-end="url(#ar)"/>
+            <path d="M330 214L190 298" stroke="#0E7A5A" stroke-width="1.6" marker-end="url(#ar)"/>
+            <path d="M470 84C510 150 510 250 450 296" fill="none" stroke="#B3261E" stroke-width="1.4" marker-end="url(#ar)" stroke-dasharray="4 3"/>
+            <text x="20" y="400" fill="#4A5672" font-size="12">Each service has its own PostgreSQL schema; calls between services are signed.</text>
+          </g>
+        </svg>
+        <figcaption>Every money movement ends as balanced postings in one append-only ledger. Raw card numbers never leave the vault.</figcaption>
+      </figure>
+      <ul class="guarantees">
+        <li><h3>A payment is debited exactly once</h3><p>Debits are keyed by RRN and applied with a single compare-and-set on PostgreSQL, so retries and duplicate bursts cannot post twice.</p><span class="ev">0 duplicates under 5× concurrent duplicates</span></li>
+        <li><h3>Timeouts resolve, they don't guess</h3><p>An unknown outcome triggers a status check and, where needed, an automatic 0420 reversal. Crashed workers recover from the ledger.</p><span class="ev">crash-recovery tests on every rail</span></li>
+        <li><h3>The books always balance</h3><p>Money is stored in integer paise; postings are append-only and enforced by PL/pgSQL triggers. Settlement files feed three-way reconciliation with six exception classes.</p><span class="ev">Σ debits = Σ credits, checked in CI</span></li>
+        <li><h3>Card data stays in the vault</h3><p>Cards are tokenised into a separate service and database with AES-256-GCM. An automated scan of every database and log looks for raw card numbers.</p><span class="ev">0 raw PAN leaks found</span></li>
+        <li><h3>Mandates never double-charge</h3><p>UPI AutoPay and e-NACH style mandates with 24-hour pre-debit notice, retry and dunning. Each cycle runs once through a unique execution key.</p><span class="ev">10,000 due cycles in ≈1.3 s, 0 duplicates</span></li>
+        <li><h3>Risk decisions inside the budget</h3><p>Weighted rules decide allow, step-up or decline. New rule versions run in shadow mode with a diff report before they go live.</p><span class="ev">p95 ≈ 4 ms against a 100 ms budget</span></li>
+      </ul>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="https://github.com/shibildas/fintech">Read the code on GitHub</a>
+      <a class="btn" href="https://fintech-5yjw.onrender.com">Open the live demo</a>
+      <a class="btn" href="https://medium.com/@shibildas/inside-modern-payments-infrastructure-building-all-4-financial-rails-from-first-principles-070c43223de8">Read the design write-up</a>
+    </div>
+  </div>
+</section>
+
+<section id="production" aria-labelledby="prod-h">
+  <div class="wrap prod">
+    <div>
+      <h2 class="sec" id="prod-h">In production: fee collection and billing on HDFC SmartGateway</h2>
+      <p class="sec-lede">At Brototype I architected and owned the engine that collects student fees, invoices them and reconciles the money. It processes INR 1–3 crore a month.</p>
+      <p class="note">Stack: Node.js, TypeScript, PostgreSQL, Redis, RabbitMQ, AWS. Gateway: HDFC Bank SmartGateway, powered by Juspay.</p>
+    </div>
+    <ol class="flow">
+      <li><h3>Idempotent order and payment APIs</h3><p>Every request carries a key, so a double-click or a client retry never creates a second charge.</p></li>
+      <li><h3>Webhooks handled safely</h3><p>Gateway callbacks are verified and applied once, in order, even when they arrive late or twice.</p></li>
+      <li><h3>Automated ledger reconciliation</h3><p>Collected payments are matched against gateway settlement records so finance sees one consistent number.</p></li>
+      <li><h3>GST invoices without manual work</h3><p>More than 1,000 tax invoices a month are generated from collected fees.</p></li>
+      <li><h3>Onboarding in real time</h3><p>Admission and verification pipelines cut turnaround from 2 days to real time.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="experience" aria-labelledby="exp-h">
+  <div class="wrap">
+    <h2 class="sec" id="exp-h">Experience</h2>
+    <p class="sec-lede">Junior to Lead in two years at Packapeer Academy (Brototype), an edtech company in Bengaluru, owning admissions, assessments, support and fee payments.</p>
+    <ol class="roles">
+      <li class="role">
+        <div class="when"><b>Oct 2025 – Nov 2026</b>Bengaluru</div>
+        <div>
+          <h3>Lead Software Engineer</h3>
+          <p class="co">Packapeer Academy Pvt. Ltd. (Brototype)</p>
+          <ul>
+            <li>Owned backend architecture across microservices and API gateways for platforms serving 2,800+ daily active users and 10,000+ daily visitors.</li>
+            <li>Designed a RabbitMQ event bus across 8+ services carrying 50,000+ events a day.</li>
+            <li>Led a team of 21: mentoring, database-change standards with Liquibase, AWS governance.</li>
+            <li>Introduced AI-assisted development that cut lead time by 35% and doubled release frequency.</li>
+          </ul>
         </div>
-        <div class="terminal-title">shibil-das@ddd-atomic-shell:~ (Interactive Architecture CLI)</div>
-        <button type="button" id="terminalCloseBtn" class="terminal-close">ESC</button>
-      </div>
-
-      <div class="terminal-quick-bar">
-        <span class="quick-label">Quick Commands:</span>
-        <button type="button" class="quick-chip" data-cmd="whoami">whoami</button>
-        <button type="button" class="quick-chip" data-cmd="impact">impact</button>
-        <button type="button" class="quick-chip" data-cmd="architecture">architecture</button>
-        <button type="button" class="quick-chip" data-cmd="stack">stack</button>
-        <button type="button" class="quick-chip" data-cmd="projects">projects</button>
-        <button type="button" class="quick-chip" data-cmd="papers">papers</button>
-        <button type="button" class="quick-chip" data-cmd="contact">contact</button>
-        <button type="button" class="quick-chip" data-cmd="clear">clear</button>
-      </div>
-
-      <div id="terminalBody" class="terminal-body">
-        <div class="term-block accent">
-          <div class="term-line">SHIBIL DAS — Distributed Systems &amp; DDD/Atomic Shell v3.0.0</div>
-          <div class="term-line">Type "help" to list available commands, or click a quick-command pill below.</div>
+      </li>
+      <li class="role">
+        <div class="when"><b>Aug 2024 – Oct 2025</b>Bengaluru</div>
+        <div>
+          <h3>Senior Software Engineer</h3>
+          <p class="co">Packapeer Academy Pvt. Ltd. (Brototype)</p>
+          <ul>
+            <li>Architected and owned the idempotent payment and billing engine on HDFC SmartGateway: INR 1–3 crore a month, automated reconciliation, 1,000+ GST invoices a month.</li>
+            <li>Built assessment platforms in TypeScript, React, GraphQL and PostgreSQL used by 2,500+ students.</li>
+            <li>Built a real-time support platform with WebSockets, Redis and S3 uploads; query resolution time fell 45%.</li>
+          </ul>
         </div>
-      </div>
-
-      <div class="terminal-input-row">
-        <span class="prompt">shibil@lead-eng:~$</span>
-        <input
-          type="text"
-          id="terminalInput"
-          class="terminal-input"
-          placeholder="Type a command (e.g., whoami, impact, architecture, stack, projects, papers, contact)..."
-        />
-        <button type="button" id="terminalExecBtn" class="term-exec-btn">RUN</button>
+      </li>
+      <li class="role">
+        <div class="when"><b>Aug 2023 – Aug 2024</b>Bengaluru</div>
+        <div>
+          <h3>Junior Software Engineer</h3>
+          <p class="co">Packapeer Academy Pvt. Ltd. (Brototype)</p>
+          <ul>
+            <li>Built 30+ reusable React components and Node.js REST APIs; page load improved 25%.</li>
+            <li>Replaced manual spreadsheet operations with dashboards, saving 15+ staff hours a week.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="role">
+        <div class="when"><b>Jul – Aug 2023</b>Remote</div>
+        <div>
+          <h3>Front-End Developer</h3>
+          <p class="co">MakBig</p>
+          <ul><li>Built 12+ responsive views from Figma and refactored real-time chat components, cutting render latency 30%.</li></ul>
+        </div>
+      </li>
+    </ol>
+    <div class="edu">
+      <h3>Education</h3>
+      <div>
+        <p>Bachelor of Engineering, Mechanical Engineering — SVS College of Engineering, Coimbatore</p>
+        <p>MERN stack development programme — Brototype, Calicut</p>
       </div>
     </div>
   </div>
+</section>
 
-  <!-- =========================================================================
-       INTERACTIVE TELEMETRY, AUDIO SYNTHESIZER, SIMULATOR & CLI ENGINE
-       ========================================================================= -->
-  <script>
-    (function () {
-      let soundEnabled = false;
-      let audioCtx = null;
-      let cursorX = 0;
-      let cursorY = 0;
-      let isSimulating = false;
+<section id="writing" aria-labelledby="wr-h">
+  <div class="wrap">
+    <h2 class="sec" id="wr-h">Writing</h2>
+    <p class="sec-lede">I write about how systems keep working when parts of them fail.</p>
+    <div class="feature-post">
+      <a href="https://medium.com/@shibildas/inside-modern-payments-infrastructure-building-all-4-financial-rails-from-first-principles-070c43223de8">Inside modern payments infrastructure: building all 4 financial rails from first principles</a>
+      <p>How the ledger stays zero-sum when networks drop, acquirers fail and billing workers are killed mid-flight.</p>
+    </div>
+    <ul class="posts">
+      <li><a href="https://medium.com/@shibildas/the-saga-pattern-explained-how-microservices-survive-distributed-failures-5d9fd1138f93">The Saga pattern explained</a><p>Keeping distributed workflows consistent with compensating transactions.</p></li>
+      <li><a href="https://medium.com/@shibildas/cqrs-explained-from-first-principles-how-a-sales-dashboard-goes-from-11-seconds-to-3-milliseconds-42ae2f39f4ae">CQRS from first principles</a><p>Separating write paths from read projections: a dashboard from 11 s to 3 ms.</p></li>
+      <li><a href="https://medium.com/@shibildas/concurrency-made-easy-a-system-design-guide-93c7b02f88b9">Concurrency made easy</a><p>Race conditions, locking strategies and handling concurrent spikes.</p></li>
+      <li><a href="https://medium.com/@shibildas/api-composition-explained-how-microservices-fake-an-sql-join-and-when-it-breaks-60a12387e239">API composition explained</a><p>How microservices fake an SQL join, and where it breaks.</p></li>
+      <li><a href="https://medium.com/@shibildas/8-unwritten-laws-of-clean-rest-api-design-fda9b06b26d6">8 unwritten laws of clean REST API design</a><p>Naming, HTTP semantics, status codes and versioning.</p></li>
+      <li><a href="https://medium.com/@shibildas/6-software-deployment-strategies-every-engineer-should-know-45f3048d98fc">6 deployment strategies every engineer should know</a><p>Rolling, blue-green, canary, shadow and their rollback trade-offs.</p></li>
+      <li><a href="https://medium.com/@shibildas/streamlining-microservices-with-krakend-the-power-of-api-gateways-for-modern-applications-159fe1d89e50">API gateways with KrakenD</a><p>Aggregation, backend-for-frontend and rate limiting in production.</p></li>
+      <li><a href="https://medium.com/@shibildas/the-internets-secret-languages-exploring-communication-protocols-c8caf80956e4">The internet's secret languages</a><p>HTTP, WebSockets, gRPC and message brokers compared.</p></li>
+    </ul>
+  </div>
+</section>
 
-      // 1. Web Audio API Synthesizer
-      function playUiSound(type) {
-        if (!soundEnabled) return;
-        try {
-          if (!audioCtx) {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            audioCtx = new Ctx();
-          }
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          const now = audioCtx.currentTime;
+<section aria-labelledby="sk-h">
+  <div class="wrap">
+    <h2 class="sec" id="sk-h">Tools I use every day</h2>
+    <div class="skills">
+      <div><h3>Payments</h3><p>Gateway integration (HDFC SmartGateway, Razorpay), UPI and card flows, UPI AutoPay and e-NACH mandates, idempotent APIs, webhooks and refunds, double-entry ledgers, settlement and reconciliation, risk rules, ISO 8583, PCI DSS tokenisation.</p></div>
+      <div><h3>Backend and data</h3><p>Node.js, TypeScript, Express, REST and GraphQL, microservices, RabbitMQ, transactional outbox, Redis, PostgreSQL, MongoDB, Prisma, Liquibase.</p></div>
+      <div><h3>Cloud and delivery</h3><p>AWS (S3, Secrets Manager), Docker, GitHub Actions, Prometheus, Grafana, Playwright. Security: AES-256-GCM, Ed25519 request signing, HMAC-SHA256 webhooks.</p></div>
+    </div>
+  </div>
+</section>
 
-          if (type === 'click') {
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(520, now);
-            osc.frequency.exponentialRampToValueAtTime(880, now + 0.06);
-            gain.gain.setValueAtTime(0.06, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
-            osc.start(now);
-            osc.stop(now + 0.06);
-          } else if (type === 'hover') {
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(320, now);
-            gain.gain.setValueAtTime(0.02, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
-            osc.start(now);
-            osc.stop(now + 0.03);
-          } else if (type === 'success') {
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(440, now);
-            osc.frequency.setValueAtTime(660, now + 0.07);
-            osc.frequency.setValueAtTime(880, now + 0.14);
-            gain.gain.setValueAtTime(0.07, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-            osc.start(now);
-            osc.stop(now + 0.25);
-          }
-        } catch (_) {}
-      }
+<section id="contact" class="contact" aria-labelledby="ct-h">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 class="sec" id="ct-h">Hiring for payments or fintech backend?</h2>
+      <p class="sec-lede">I can join immediately and I'm happy to relocate. The quickest way to reach me is email or a call.</p>
+      <a class="mail" href="mailto:shibildas@gmail.com?subject=Senior%20backend%20role">shibildas@gmail.com</a>
+      <div class="links">
+        <a class="btn primary" href="Shibil_Das_Resume.pdf" download>Download résumé</a>
+        <a class="btn" href="tel:+919633450878">Call +91 96334 50878</a>
+      </div>
+    </div>
+    <dl>
+      <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/shibil-dev/">linkedin.com/in/shibil-dev</a></dd>
+      <dt>GitHub</dt><dd><a href="https://github.com/shibildas">github.com/shibildas</a></dd>
+      <dt>Medium</dt><dd><a href="https://medium.com/@shibildas">medium.com/@shibildas</a></dd>
+      <dt>Location</dt><dd>Bengaluru, India</dd>
+    </dl>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Shibil Das T P</div></footer>
 
-      const soundToggleBtn = document.getElementById('soundToggleBtn');
-      const soundWave = document.getElementById('soundWave');
-      const soundLabel = document.getElementById('soundLabel');
-      soundToggleBtn.addEventListener('click', function () {
-        soundEnabled = !soundEnabled;
-        soundToggleBtn.classList.toggle('active', soundEnabled);
-        soundWave.classList.toggle('playing', soundEnabled);
-        soundLabel.textContent = soundEnabled ? 'Audio ON' : 'Audio';
-        if (soundEnabled) playUiSound('success');
-      });
-
-      document.querySelectorAll('[data-sound="hover"]').forEach(function (el) {
-        el.addEventListener('mouseenter', function () { playUiSound('hover'); });
-      });
-
-      // 2. Scroll & Mobile Navigation
-      const siteHeader = document.getElementById('siteHeader');
-      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-      const mobileMenuIcon = document.getElementById('mobileMenuIcon');
-      const navLinks = document.getElementById('navLinks');
-
-      window.addEventListener('scroll', function () {
-        siteHeader.classList.toggle('is-scrolled', window.scrollY > 40);
-      });
-
-      mobileMenuBtn.addEventListener('click', function () {
-        const open = navLinks.classList.toggle('mobile-open');
-        mobileMenuIcon.classList.toggle('open', open);
-      });
-
-      document.querySelectorAll('.nav-item').forEach(function (link) {
-        link.addEventListener('click', function () {
-          navLinks.classList.remove('mobile-open');
-          mobileMenuIcon.classList.remove('open');
-        });
-      });
-
-      // 3. Cursor Spotlight & Distributed Topology Canvas
-      const spotlight = document.getElementById('cursorSpotlight');
-      window.addEventListener('mousemove', function (e) {
-        cursorX = e.clientX;
-        cursorY = e.clientY;
-        if (spotlight) {
-          spotlight.style.left = cursorX + 'px';
-          spotlight.style.top = cursorY + 'px';
-        }
-      });
-
-      const canvas = document.getElementById('networkCanvas');
-      if (canvas) {
-        const ctx = canvas.getContext('2d');
-        let width = (canvas.width = window.innerWidth);
-        let height = (canvas.height = window.innerHeight);
-
-        window.addEventListener('resize', function () {
-          width = canvas.width = window.innerWidth;
-          height = canvas.height = window.innerHeight;
-        });
-
-        const count = Math.min(55, Math.floor((width * height) / 24000));
-        const nodes = Array.from({ length: count }, function () {
-          return {
-            x: Math.random() * width,
-            y: Math.random() * height,
-            vx: (Math.random() - 0.5) * 0.45,
-            vy: (Math.random() - 0.5) * 0.45,
-            r: Math.random() * 1.8 + 1,
-            pulse: Math.random() * Math.PI * 2,
-          };
-        });
-
-        function renderCanvas() {
-          ctx.clearRect(0, 0, width, height);
-          for (let i = 0; i < nodes.length; i++) {
-            const n = nodes[i];
-            n.x += n.vx;
-            n.y += n.vy;
-            n.pulse += 0.02;
-            if (n.x < 0 || n.x > width) n.vx *= -1;
-            if (n.y < 0 || n.y > height) n.vy *= -1;
-
-            const alpha = 0.35 + Math.sin(n.pulse) * 0.2;
-            ctx.beginPath();
-            ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(0, 245, 160, ' + alpha + ')';
-            ctx.fill();
-
-            for (let j = i + 1; j < nodes.length; j++) {
-              const m = nodes[j];
-              const dx = n.x - m.x;
-              const dy = n.y - m.y;
-              const dist = Math.sqrt(dx * dx + dy * dy);
-              if (dist < 150) {
-                const lineAlpha = (1 - dist / 150) * 0.12;
-                ctx.beginPath();
-                ctx.moveTo(n.x, n.y);
-                ctx.lineTo(m.x, m.y);
-                ctx.strokeStyle = 'rgba(0, 217, 245, ' + lineAlpha + ')';
-                ctx.lineWidth = 0.8;
-                ctx.stroke();
-              }
-            }
-
-            if (cursorX > 0 && cursorY > 0) {
-              const cdx = n.x - cursorX;
-              const cdy = n.y - cursorY;
-              const cdist = Math.sqrt(cdx * cdx + cdy * cdy);
-              if (cdist < 190) {
-                const cAlpha = (1 - cdist / 190) * 0.25;
-                ctx.beginPath();
-                ctx.moveTo(n.x, n.y);
-                ctx.lineTo(cursorX, cursorY);
-                ctx.strokeStyle = 'rgba(0, 245, 160, ' + cAlpha + ')';
-                ctx.lineWidth = 1;
-                ctx.stroke();
-              }
-            }
-          }
-          requestAnimationFrame(renderCanvas);
-        }
-        renderCanvas();
-      }
-
-      // 4. Live Distributed Event Pipeline Simulator
-      const simulateBtn = document.getElementById('simulateBtn');
-      const simulateBtnText = document.getElementById('simulateBtnText');
-      const consoleStatus = document.getElementById('consoleStatus');
-      const consoleBody = document.getElementById('consoleBody');
-      const pipelineNodes = document.querySelectorAll('.pipeline-node');
-
-      function setPipelineStep(step) {
-        pipelineNodes.forEach(function (node) {
-          const s = Number(node.getAttribute('data-step'));
-          node.classList.toggle('is-active', step === s);
-          node.classList.toggle('is-complete', step > s);
-        });
-      }
-
-      function prependLog(stage, msg, status) {
-        const now = new Date();
-        const time = now.toTimeString().split(' ')[0] + '.' + String(now.getMilliseconds()).padStart(3, '0').slice(0, 2);
-        const row = document.createElement('div');
-        row.className = 'log-row';
-        row.setAttribute('data-status', status || 'ok');
-        row.innerHTML =
-          '<span class="log-time">' + time + '</span>' +
-          '<span class="log-stage">[' + stage + ']</span>' +
-          '<span class="log-msg">' + msg + '</span>';
-        consoleBody.insertBefore(row, consoleBody.firstChild);
-      }
-
-      simulateBtn.addEventListener('click', function () {
-        if (isSimulating) return;
-        playUiSound('click');
-        isSimulating = true;
-        simulateBtn.classList.add('running');
-        simulateBtnText.textContent = 'Streaming Event Packet...';
-        consoleStatus.textContent = 'PROCESSING';
-        setPipelineStep(1);
-
-        const txId = 'tx_' + Math.random().toString(36).substring(2, 8).toUpperCase();
-        prependLog('INGEST', '[' + txId + '] Incoming webhook POST /api/v1/relay • Verifying HMAC-SHA256 signature...', 'info');
-
-        setTimeout(function () {
-          setPipelineStep(2);
-          playUiSound('hover');
-          prependLog('REDIS', '[' + txId + '] Signature valid (timingSafeEqual). Acquiring Redis idempotency lock (TTL 24h)...', 'ok');
-        }, 700);
-
-        setTimeout(function () {
-          setPipelineStep(3);
-          playUiSound('hover');
-          prependLog('RABBITMQ', '[' + txId + '] Published to AMQP exchange \'payments.topic\' -> consumer worker pool...', 'info');
-        }, 1450);
-
-        setTimeout(function () {
-          setPipelineStep(4);
-          playUiSound('success');
-          prependLog('COMMIT', '[' + txId + '] Settled in PostgreSQL (84ms). Auto-invoice #INV-' + Math.floor(1000 + Math.random() * 9000) + ' dispatched!', 'ok');
-        }, 2200);
-
-        setTimeout(function () {
-          isSimulating = false;
-          simulateBtn.classList.remove('running');
-          simulateBtnText.textContent = 'Trigger Live Event Pipeline';
-          consoleStatus.textContent = 'READY';
-          setPipelineStep(0);
-        }, 3100);
-      });
-
-      // 5. Category Filtering for Projects
-      const filterPills = document.querySelectorAll('.filter-pill');
-      const projectCards = document.querySelectorAll('.project-card');
-      filterPills.forEach(function (pill) {
-        pill.addEventListener('click', function () {
-          playUiSound('click');
-          const cat = pill.getAttribute('data-filter');
-          filterPills.forEach(function (p) { p.classList.toggle('active', p === pill); });
-          projectCards.forEach(function (card) {
-            const cardCat = card.getAttribute('data-category');
-            card.style.display = (cat === 'ALL' || cardCat === cat) ? 'flex' : 'none';
-          });
-        });
-      });
-
-      // 6. Interactive CLI Terminal Modal (Ctrl + K)
-      const terminalBackdrop = document.getElementById('terminalBackdrop');
-      const terminalModal = document.getElementById('terminalModal');
-      const terminalBody = document.getElementById('terminalBody');
-      const terminalInput = document.getElementById('terminalInput');
-      const terminalExecBtn = document.getElementById('terminalExecBtn');
-
-      function toggleTerminal(forceState) {
-        playUiSound('click');
-        const next = typeof forceState === 'boolean' ? forceState : !terminalBackdrop.classList.contains('open');
-        terminalBackdrop.classList.toggle('open', next);
-        if (next) setTimeout(function () { terminalInput.focus(); }, 50);
-      }
-
-      document.getElementById('cliOpenBtn').addEventListener('click', function () { toggleTerminal(); });
-      document.getElementById('heroCliBtn').addEventListener('click', function () { toggleTerminal(true); });
-      document.getElementById('footerCliBtn').addEventListener('click', function () { toggleTerminal(true); });
-      document.getElementById('terminalCloseBtn').addEventListener('click', function () { toggleTerminal(false); });
-      document.getElementById('termDotClose').addEventListener('click', function () { toggleTerminal(false); });
-      terminalBackdrop.addEventListener('click', function () { toggleTerminal(false); });
-      terminalModal.addEventListener('click', function (e) { e.stopPropagation(); });
-
-      window.addEventListener('keydown', function (e) {
-        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-          e.preventDefault();
-          toggleTerminal();
-        } else if (e.key === 'Escape' && terminalBackdrop.classList.contains('open')) {
-          toggleTerminal(false);
-        }
-      });
-
-      function executeCommand(rawInput) {
-        const raw = (rawInput || '').trim();
-        if (!raw) return;
-        playUiSound('click');
-        const cmd = raw.toLowerCase();
-        let lines = [];
-
-        switch (cmd) {
-          case 'help':
-            lines = [
-              'Available Commands:',
-              '  whoami        -> Executive summary & leadership scope',
-              '  impact        -> Key production metrics & scale achievements',
-              '  architecture  -> Inspect this portfolio’s DDD + Atomic Design structure',
-              '  stack         -> Technical skills & architecture repertoire',
-              '  projects      -> Flagship distributed systems & repositories',
-              '  papers        -> Published system design guides on Medium',
-              '  contact       -> Direct email, phone & social links',
-              '  clear         -> Clear terminal output',
-            ];
-            break;
-          case 'whoami':
-            lines = [
-              'Shibil Das T P — Lead Software Engineer @ Packapeer Academy (Bengaluru)',
-              '• Direct people management for a 21-member cross-functional engineering team.',
-              '• Progressed from Junior -> Senior -> Lead Engineer in 3+ years.',
-              '• Specializes in TypeScript, Node.js, React, RabbitMQ (AMQP), KrakenD, PostgreSQL & Redis.',
-            ];
-            break;
-          case 'impact':
-            lines = [
-              '• 21 Engineers Managed: Mentorship, RFCs, Liquibase standards & AWS governance.',
-              '• ₹1–3 Cr/mo Processed: HDFC SmartGateway integration with zero payment leakage.',
-              '• 10,000+ Daily Visitors & 2,800+ Daily Active Students/Staff.',
-              '• 35% Lead Time Reduction: AI prompt-driven engineering workflows (2x deploy velocity).',
-            ];
-            break;
-          case 'architecture':
-          case 'ddd':
-            lines = [
-              'Portfolio Architecture: Domain-Driven Design (DDD) + Brad Frost Atomic UI',
-              '• Bounded Contexts: identity | architecture-lab | systems-catalog | publications | career-governance | command-shell',
-              '• Atomic UI Hierarchy: atoms/ -> molecules/ -> organisms/ -> templates/ -> pages/',
-              '• Zero Tailwind Dependency: 100% bespoke CSS tokens, glassmorphism & Canvas topology.',
-            ];
-            break;
-          case 'stack':
-            lines = [
-              '• Architecture: Microservices, Event-Driven (EDA), DDD, KrakenD API Gateway, Awilix IoC',
-              '• Languages/UI: TypeScript, JavaScript, React.js, Next.js, Angular, Redux Toolkit',
-              '• Backend/Messaging: Node.js, Express, RabbitMQ (AMQP), WebSockets, PostGraphile GraphQL',
-              '• Data/Cloud: PostgreSQL, Redis, MongoDB, Prisma, Liquibase, AWS (S3, Secrets), Docker',
-            ];
-            break;
-          case 'projects':
-            lines = [
-              '1. Payments & Fintech Stack -> 4-Rail UPI Switch, Gateway & PCI Vault, Risk & Mandates (github.com/shibildas/fintech)',
-              '2. RelayQueue -> High-Throughput Event Relay & Webhook Gateway (github.com/shibildas/RelayQueue)',
-              '3. Distributed AMQP Bus -> RabbitMQ consumer microservices & task orchestration',
-              '4. HDFC SmartGateway Engine -> Automated payment & ~1,000 monthly invoices engine',
-              '5. Reviewer Evaluation Platform -> PostGraphile GraphQL & React grading platform',
-            ];
-            break;
-          case 'papers':
-            lines = [
-              '1. Inside Modern Payments Infrastructure: Building All 4 Financial Rails From First Principles (Medium)',
-              '2. API Composition Explained: How Microservices Fake an SQL Join (And When It Breaks) (Medium)',
-              '3. The Saga Pattern Explained: How Microservices Survive Distributed Failures (Medium)',
-              '4. CQRS Explained From First Principles: Sales Dashboard From 11s to 3ms (Medium)',
-              '5. 6 Software Deployment Strategies Every Engineer Should Know (Medium)',
-              '6. 8 Unwritten Laws of Clean REST API Design (Medium)',
-              '7. Concurrency Made Easy: A System Design Guide (Medium)',
-              '8. The Internet’s Secret Languages: Exploring Communication Protocols (Medium)',
-              '9. Streamlining Microservices with KrakenD: The Power of API Gateways (Medium)',
-            ];
-            break;
-          case 'contact':
-            lines = [
-              '• Email:    shibildas@gmail.com',
-              '• Phone:    +91 9633450878',
-              '• LinkedIn: linkedin.com/in/shibil-dev',
-              '• GitHub:   github.com/shibildas',
-              '• Medium:   medium.com/@shibildas',
-            ];
-            break;
-          case 'clear':
-            terminalBody.innerHTML = '';
-            return;
-          default:
-            lines = ['Command not recognized: "' + raw + '". Type "help" for available commands.'];
-        }
-
-        const block = document.createElement('div');
-        block.className = 'term-block';
-        let html = '<div class="term-cmd-line"><span class="prompt">shibil@lead-eng:~$</span><span>' + raw + '</span></div>';
-        lines.forEach(function (l) {
-          html += '<div class="term-line">' + l + '</div>';
-        });
-        block.innerHTML = html;
-        terminalBody.appendChild(block);
-        terminalBody.scrollTop = terminalBody.scrollHeight;
-      }
-
-      terminalExecBtn.addEventListener('click', function () {
-        executeCommand(terminalInput.value);
-        terminalInput.value = '';
-      });
-      terminalInput.addEventListener('keyup', function (e) {
-        if (e.key === 'Enter') {
-          executeCommand(terminalInput.value);
-          terminalInput.value = '';
-        }
-      });
-      document.querySelectorAll('.quick-chip').forEach(function (chip) {
-        chip.addEventListener('click', function () {
-          executeCommand(chip.getAttribute('data-cmd'));
-        });
-      });
-    })();
-  </script>
+<script>
+document.documentElement.classList.add('js');
+// guilloche: overlapping rosettes, like the security print on a banknote
+(function(){
+  var g=document.getElementById('g'); if(!g) return;
+  var ns='http://www.w3.org/2000/svg';
+  function rose(cx,cy,R,r,d,n){var p='';for(var i=0;i<=n;i++){var t=i/n*Math.PI*2*r/gcd(R,r);var x=(R-r)*Math.cos(t)+d*Math.cos((R-r)/r*t);var y=(R-r)*Math.sin(t)-d*Math.sin((R-r)/r*t);p+=(i?'L':'M')+(cx+x).toFixed(1)+' '+(cy+y).toFixed(1);}var e=document.createElementNS(ns,'path');e.setAttribute('d',p);g.appendChild(e);}
+  function gcd(a,b){return b?gcd(b,a%b):a}
+  rose(1020,330,300,72,150,2400);
+  rose(1020,330,250,56,120,2000);
+})();
+// one orchestrated moment: post the ledger lines, then show the balance check
+(function(){
+  var st=document.getElementById('statement'); if(!st) return;
+  var rows=st.querySelectorAll('tbody tr'), chk=st.querySelector('.check');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){st.classList.add('posted');return;}
+  rows.forEach(function(r,i){r.style.transitionDelay=(300+i*260)+'ms'});
+  chk.style.transitionDelay=(300+rows.length*260+200)+'ms';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){st.classList.add('posted')})});
+})();
+</script>
 </body>
 </html>
