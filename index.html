@@ -64,7 +64,7 @@ nav.top{display:flex;gap:22px}
 .who img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--sheet);box-shadow:0 0 0 1px var(--rule)}
 .who p{margin:0;font-size:15px;color:var(--ink-2);line-height:1.4}
 .who strong{color:var(--ink);display:block;font-size:16px}
-h1{font-family:var(--serif);font-weight:600;font-size:clamp(36px,5vw,58px);line-height:1.06;letter-spacing:-.02em;margin:0 0 24px;max-width:16ch}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(40px,5.6vw,68px);line-height:1.02;letter-spacing:-.025em;margin:0 0 26px;max-width:15ch;text-wrap:balance}
 .lede{font-size:18px;color:var(--ink-2);max-width:56ch;margin:0 0 28px}
 .lede b{color:var(--ink);font-weight:600}
 .status{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--ink-2);margin:0 0 30px;padding:0;list-style:none}
@@ -92,14 +92,27 @@ table.ledger{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nu
 .st-foot{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 20px;border-top:1.5px solid var(--ink);font-family:var(--mono);font-size:13.5px}
 .check{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-weight:600;color:var(--credit)}
 .check svg{width:18px;height:18px}
-.js .ledger tbody tr,.js .st-foot .check{opacity:0;transform:translateY(4px)}
-.js .posted .ledger tbody tr,.js .posted .st-foot .check{opacity:1;transform:none;transition:opacity .35s ease,transform .35s ease}
-@media (prefers-reduced-motion:reduce){.js .ledger tbody tr,.js .st-foot .check{opacity:1;transform:none}}
+
+
+.st-controls{display:flex;flex-wrap:wrap;gap:6px;padding:12px 20px;border-bottom:1px dashed var(--rule)}
+.st-controls button{font:500 13px var(--sans);color:var(--ink-2);background:var(--paper);border:1px solid var(--rule);border-radius:999px;padding:6px 12px;cursor:pointer}
+.st-controls button:hover{color:var(--ink);border-color:var(--ink-2)}
+.st-controls button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.st-table{min-height:290px}
+.st-log{margin:0;padding:10px 20px;border-top:1px solid #EEF1F5;font:400 12.5px/1.5 var(--mono);color:var(--ink-2);min-height:3.2em}
+.ledger tbody tr{transition:opacity .3s ease,transform .3s ease,background-color .6s ease}
+.ledger tbody tr.enter{opacity:0;transform:translateY(-4px)}
+.ledger tr.pending td{color:var(--ink-2);font-style:italic}
+.ledger tr.reversal td.acct{color:var(--credit)}
+.ledger tr.flash{background:#FFF8E6}
+.check{transition:opacity .3s ease}
+.check.wait{opacity:.25}
+@media (max-width:520px){.st-controls,.st-log{padding-left:14px;padding-right:14px}}
 
 /* sections */
 section{padding:88px 0;border-bottom:1px solid var(--rule)}
 section:last-of-type{border-bottom:0}
-h2.sec{font-family:var(--serif);font-weight:600;font-size:clamp(28px,3.2vw,38px);letter-spacing:-.015em;line-height:1.15;margin:0 0 14px;max-width:24ch}
+h2.sec{font-family:var(--serif);font-weight:500;text-wrap:balance;font-size:clamp(28px,3.2vw,38px);letter-spacing:-.015em;line-height:1.15;margin:0 0 14px;max-width:24ch}
 .sec-lede{color:var(--ink-2);font-size:17px;max-width:62ch;margin:0 0 44px}
 
 /* proof */
@@ -124,6 +137,16 @@ h2.sec{font-family:var(--serif);font-weight:600;font-size:clamp(28px,3.2vw,38px)
 .guarantees p{margin:0;color:var(--ink-2);font-size:15.5px}
 .guarantees .ev{display:block;margin-top:6px;font:400 13px var(--mono);color:var(--credit)}
 .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+
+.diagram rect,.diagram path{transition:stroke .3s ease,stroke-width .3s ease,opacity .3s ease}
+.diagram.focus rect,.diagram.focus path{opacity:.35}
+.diagram.focus rect.on{opacity:1;stroke:#2443A8;stroke-width:2.5}
+.diagram.focus path.on{opacity:1;stroke:#2443A8;stroke-width:2.2}
+.guarantees li{transition:opacity .3s ease}
+.guarantees.track li{opacity:.55}
+.guarantees.track li.on{opacity:1}
+@media (max-width:960px){.guarantees.track li{opacity:1}}
 
 /* production */
 .prod{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px}
@@ -229,20 +252,24 @@ footer .wrap{border-top:1px solid rgba(255,255,255,.15);padding-top:20px}
       </div>
     </div>
 
-    <figure class="statement" id="statement" aria-label="Example ledger posting from the payments stack" style="margin:0">
-      <div class="st-head"><h2>Ledger posting</h2><span>txn RRN 634112907758</span></div>
-      <div class="st-meta">idempotency-key <b>ord_7Q2K…f91</b> · state <b>CAPTURED → SETTLED</b></div>
-      <table class="ledger">
+    <figure class="statement" id="statement" style="margin:0">
+      <div class="st-head"><h2 id="st-title">Try it: post a payment</h2><span id="st-rrn">RRN 634112907758</span></div>
+      <div class="st-controls" role="group" aria-label="Payment scenarios">
+        <button type="button" data-run="pay" aria-pressed="true">Pay ₹1,250</button>
+        <button type="button" data-run="retry" aria-pressed="false">Retry the same request</button>
+        <button type="button" data-run="timeout" aria-pressed="false">Bank times out</button>
+      </div>
+      <div class="st-table"><table class="ledger" aria-describedby="st-log">
         <thead><tr><th scope="col">Account</th><th class="n" scope="col">Debit</th><th class="n" scope="col">Credit</th></tr></thead>
-        <tbody>
+        <tbody id="st-body">
           <tr><td class="acct">Payer bank<small>UPI debit, 0200/0210</small></td><td class="n dr">1,250.00</td><td class="n"></td></tr>
-          <tr><td class="acct">Merchant payable<small>net of MDR</small></td><td class="n"></td><td class="n cr">1,227.87</td></tr>
+          <tr><td class="acct">Merchant payable<small>net of fee and tax</small></td><td class="n"></td><td class="n cr">1,227.87</td></tr>
           <tr><td class="acct">MDR income<small>1.5% fee</small></td><td class="n"></td><td class="n cr">18.75</td></tr>
           <tr><td class="acct">GST payable<small>18% on fee</small></td><td class="n"></td><td class="n cr">3.38</td></tr>
-          <tr class="reject"><td class="acct"><s>Payer bank (retry)</s><small>Duplicate request, same RRN: rejected, not posted</small></td><td class="n"><s>1,250.00</s></td><td class="n"></td></tr>
         </tbody>
-      </table>
-      <div class="st-foot"><span>Σ debit 1,250.00 = Σ credit 1,250.00</span><span class="check"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.5l2.6 2.6L14 7.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Balanced</span></div>
+      </table></div>
+      <p class="st-log" id="st-log" aria-live="polite">Captured once, posted to four accounts.</p>
+      <div class="st-foot"><span id="st-sum">Σ debit 1,250.00 = Σ credit 1,250.00</span><span class="check" id="st-check"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.5l2.6 2.6L14 7.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Balanced</span></div>
     </figure>
   </div>
 </div>
@@ -269,36 +296,37 @@ footer .wrap{border-top:1px solid rgba(255,255,255,.15);padding-top:20px}
           <title id="dg-t">Architecture: consumer app, payment gateway, UPI switch and mandates services, each with its own PostgreSQL schema, writing to a shared double-entry ledger; card vault isolated in its own database.</title>
           <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4A5672"/></marker></defs>
           <g font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#14213D">
-            <rect x="20" y="20" width="200" height="64" rx="8" fill="#fff" stroke="#14213D" stroke-width="1.5"/>
+            <rect data-node="app" x="20" y="20" width="200" height="64" rx="8" fill="#fff" stroke="#14213D" stroke-width="1.5"/>
             <text x="36" y="46" font-weight="600">Consumer UPI app</text><text x="36" y="66" fill="#4A5672" font-size="12">device binding · risk engine</text>
-            <rect x="300" y="20" width="200" height="64" rx="8" fill="#fff" stroke="#14213D" stroke-width="1.5"/>
+            <rect data-node="gw" x="300" y="20" width="200" height="64" rx="8" fill="#fff" stroke="#14213D" stroke-width="1.5"/>
             <text x="316" y="46" font-weight="600">Payment gateway</text><text x="316" y="66" fill="#4A5672" font-size="12">orders · routing · webhooks</text>
-            <rect x="20" y="150" width="200" height="64" rx="8" fill="#fff" stroke="#14213D" stroke-width="1.5"/>
+            <rect data-node="sw" x="20" y="150" width="200" height="64" rx="8" fill="#fff" stroke="#14213D" stroke-width="1.5"/>
             <text x="36" y="176" font-weight="600">UPI-style switch</text><text x="36" y="196" fill="#4A5672" font-size="12">ISO 8583 · reversals · recon</text>
-            <rect x="300" y="150" width="200" height="64" rx="8" fill="#fff" stroke="#14213D" stroke-width="1.5"/>
+            <rect data-node="md" x="300" y="150" width="200" height="64" rx="8" fill="#fff" stroke="#14213D" stroke-width="1.5"/>
             <text x="316" y="176" font-weight="600">Mandates &amp; billing</text><text x="316" y="196" fill="#4A5672" font-size="12">AutoPay · e-NACH · dunning</text>
-            <rect x="300" y="300" width="200" height="64" rx="8" fill="#F4F6F9" stroke="#B3261E" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <rect data-node="vault" x="300" y="300" width="200" height="64" rx="8" fill="#F4F6F9" stroke="#B3261E" stroke-width="1.5" stroke-dasharray="5 4"/>
             <text x="316" y="326" font-weight="600">Card token vault</text><text x="316" y="346" fill="#4A5672" font-size="12">AES-256-GCM · own database</text>
-            <rect x="20" y="300" width="200" height="64" rx="8" fill="#EAF4EF" stroke="#0E7A5A" stroke-width="1.5"/>
+            <rect data-node="ledger" x="20" y="300" width="200" height="64" rx="8" fill="#EAF4EF" stroke="#0E7A5A" stroke-width="1.5"/>
             <text x="36" y="326" font-weight="600">Double-entry ledger</text><text x="36" y="346" fill="#4A5672" font-size="12">append-only · integer paise</text>
-            <path d="M220 52H296" stroke="#4A5672" stroke-width="1.4" marker-end="url(#ar)"/>
-            <path d="M120 84V146" stroke="#4A5672" stroke-width="1.4" marker-end="url(#ar)"/>
-            <path d="M400 84V146" stroke="#4A5672" stroke-width="1.4" marker-end="url(#ar)" stroke-dasharray="4 3"/>
-            <path d="M120 214V296" stroke="#0E7A5A" stroke-width="1.6" marker-end="url(#ar)"/>
-            <path d="M330 214L190 298" stroke="#0E7A5A" stroke-width="1.6" marker-end="url(#ar)"/>
-            <path d="M470 84C510 150 510 250 450 296" fill="none" stroke="#B3261E" stroke-width="1.4" marker-end="url(#ar)" stroke-dasharray="4 3"/>
+            <path data-edge="app-gw" d="M220 52H296" stroke="#4A5672" stroke-width="1.4" marker-end="url(#ar)"/>
+            <path data-edge="app-sw" d="M120 84V146" stroke="#4A5672" stroke-width="1.4" marker-end="url(#ar)"/>
+            <path data-edge="gw-md" d="M400 84V146" stroke="#4A5672" stroke-width="1.4" marker-end="url(#ar)" stroke-dasharray="4 3"/>
+            <path data-edge="sw-ledger" d="M120 214V296" stroke="#0E7A5A" stroke-width="1.6" marker-end="url(#ar)"/>
+            <path data-edge="md-ledger" d="M330 214L190 298" stroke="#0E7A5A" stroke-width="1.6" marker-end="url(#ar)"/>
+            <path data-edge="gw-vault" d="M470 84C510 150 510 250 450 296" fill="none" stroke="#B3261E" stroke-width="1.4" marker-end="url(#ar)" stroke-dasharray="4 3"/>
+            <circle id="dot" r="5" fill="#2443A8" opacity="0"/>
             <text x="20" y="400" fill="#4A5672" font-size="12">Each service has its own PostgreSQL schema; calls between services are signed.</text>
           </g>
         </svg>
-        <figcaption>Every money movement ends as balanced postings in one append-only ledger. Raw card numbers never leave the vault.</figcaption>
+        <figcaption id="dg-cap">Every money movement ends as balanced postings in one append-only ledger. Raw card numbers never leave the vault.</figcaption>
       </figure>
       <ul class="guarantees">
-        <li><h3>A payment is debited exactly once</h3><p>Debits are keyed by RRN and applied with a single compare-and-set on PostgreSQL, so retries and duplicate bursts cannot post twice.</p><span class="ev">0 duplicates under 5× concurrent duplicates</span></li>
-        <li><h3>Timeouts resolve, they don't guess</h3><p>An unknown outcome triggers a status check and, where needed, an automatic 0420 reversal. Crashed workers recover from the ledger.</p><span class="ev">crash-recovery tests on every rail</span></li>
-        <li><h3>The books always balance</h3><p>Money is stored in integer paise; postings are append-only and enforced by PL/pgSQL triggers. Settlement files feed three-way reconciliation with six exception classes.</p><span class="ev">Σ debits = Σ credits, checked in CI</span></li>
-        <li><h3>Card data stays in the vault</h3><p>Cards are tokenised into a separate service and database with AES-256-GCM. An automated scan of every database and log looks for raw card numbers.</p><span class="ev">0 raw PAN leaks found</span></li>
-        <li><h3>Mandates never double-charge</h3><p>UPI AutoPay and e-NACH style mandates with 24-hour pre-debit notice, retry and dunning. Each cycle runs once through a unique execution key.</p><span class="ev">10,000 due cycles in ≈1.3 s, 0 duplicates</span></li>
-        <li><h3>Risk decisions inside the budget</h3><p>Weighted rules decide allow, step-up or decline. New rule versions run in shadow mode with a diff report before they go live.</p><span class="ev">p95 ≈ 4 ms against a 100 ms budget</span></li>
+        <li data-nodes="sw ledger" data-path="app-sw sw-ledger"><h3>A payment is debited exactly once</h3><p>Debits are keyed by RRN and applied with a single compare-and-set on PostgreSQL, so retries and duplicate bursts cannot post twice.</p><span class="ev">0 duplicates under 5× concurrent duplicates</span></li>
+        <li data-nodes="sw" data-path="app-sw"><h3>Timeouts resolve, they don't guess</h3><p>An unknown outcome triggers a status check and, where needed, an automatic 0420 reversal. Crashed workers recover from the ledger.</p><span class="ev">crash-recovery tests on every rail</span></li>
+        <li data-nodes="ledger" data-path="sw-ledger md-ledger"><h3>The books always balance</h3><p>Money is stored in integer paise; postings are append-only and enforced by PL/pgSQL triggers. Settlement files feed three-way reconciliation with six exception classes.</p><span class="ev">Σ debits = Σ credits, checked in CI</span></li>
+        <li data-nodes="gw vault" data-path="app-gw gw-vault"><h3>Card data stays in the vault</h3><p>Cards are tokenised into a separate service and database with AES-256-GCM. An automated scan of every database and log looks for raw card numbers.</p><span class="ev">0 raw PAN leaks found</span></li>
+        <li data-nodes="md ledger" data-path="gw-md md-ledger"><h3>Mandates never double-charge</h3><p>UPI AutoPay and e-NACH style mandates with 24-hour pre-debit notice, retry and dunning. Each cycle runs once through a unique execution key.</p><span class="ev">10,000 due cycles in ≈1.3 s, 0 duplicates</span></li>
+        <li data-nodes="app" data-path="app-gw"><h3>Risk decisions inside the budget</h3><p>Weighted rules decide allow, step-up or decline. New rule versions run in shadow mode with a diff report before they go live.</p><span class="ev">p95 ≈ 4 ms against a 100 ms budget</span></li>
       </ul>
     </div>
     <div class="links">
@@ -451,14 +479,69 @@ document.documentElement.classList.add('js');
   rose(1020,330,300,72,150,2400);
   rose(1020,330,250,56,120,2000);
 })();
-// one orchestrated moment: post the ledger lines, then show the balance check
+// interactive ledger: three scenarios that show the guarantees
 (function(){
-  var st=document.getElementById('statement'); if(!st) return;
-  var rows=st.querySelectorAll('tbody tr'), chk=st.querySelector('.check');
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){st.classList.add('posted');return;}
-  rows.forEach(function(r,i){r.style.transitionDelay=(300+i*260)+'ms'});
-  chk.style.transitionDelay=(300+rows.length*260+200)+'ms';
-  requestAnimationFrame(function(){requestAnimationFrame(function(){st.classList.add('posted')})});
+  var body=document.getElementById('st-body'); if(!body) return;
+  var log=document.getElementById('st-log'), sum=document.getElementById('st-sum'), chk=document.getElementById('st-check');
+  var btns=document.querySelectorAll('.st-controls button');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var base=[['Payer bank','UPI debit, 0200/0210','1,250.00',''],['Merchant payable','net of fee and tax','','1,227.87'],['MDR income','1.5% fee','','18.75'],['GST payable','18% on fee','','3.38']];
+  var S={
+    pay:{steps:[{rows:base,log:'Captured once, posted to four accounts.'}],d:'1,250.00',c:'1,250.00'},
+    retry:{steps:[{rows:base,log:'First request captured and posted.'},
+      {add:[['Payer bank (retry)','same idempotency key and RRN','1,250.00','','reject']],log:'Retry rejected: key already seen, original response returned. Nothing posted twice.'}],d:'1,250.00',c:'1,250.00'},
+    timeout:{steps:[{rows:[['Payer bank','debit sent, no response in 30 s','1,250.00','','pending']],log:'Bank timed out. Outcome unknown, so nothing is assumed.',hold:true},
+      {log:'Status check: the bank did debit. The merchant leg could not complete.',flash:0,hold:true},
+      {add:[['Payer bank','0420 reversal, auto-raised','','1,250.00','reversal']],log:'Automatic 0420 reversal returns the money. The books still balance.'}],d:'1,250.00',c:'1,250.00'}
+  };
+  function tr(r){var t=document.createElement('tr');if(r[4])t.className=r[4];
+    var a=r[4]==='reject'?'<s>'+r[0]+'</s>':r[0];
+    t.innerHTML='<td class="acct">'+a+'<small>'+r[1]+'</small></td><td class="n '+(r[2]&&r[4]!=='reject'?'dr':'')+'">'+(r[4]==='reject'?'<s>'+r[2]+'</s>':r[2])+'</td><td class="n '+(r[3]?'cr':'')+'">'+r[3]+'</td>';return t;}
+  var timers=[];
+  function clear(){timers.forEach(clearTimeout);timers=[];}
+  function addRows(rows,stagger){rows.forEach(function(r,i){var t=tr(r);if(!reduce)t.classList.add('enter');body.appendChild(t);
+      timers.push(setTimeout(function(){t.classList.remove('enter')},reduce?0:60+i*stagger));});}
+  function run(name){
+    clear(); var sc=S[name]; body.innerHTML=''; chk.classList.add('wait'); sum.textContent='Posting…';
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.run===name?'true':'false')});
+    var t=0, gap=reduce?0:1100;
+    sc.steps.forEach(function(st,k){
+      timers.push(setTimeout(function(){
+        if(st.rows) addRows(st.rows,180);
+        if(st.add) addRows(st.add,0);
+        if(st.flash!==undefined){var r=body.rows[st.flash];if(r){r.classList.remove('pending');r.classList.add('flash');r.cells[0].querySelector('small').textContent='status check: debited';}}
+        log.textContent=st.log;
+        if(k===sc.steps.length-1){sum.textContent='Σ debit '+sc.d+' = Σ credit '+sc.c;chk.classList.remove('wait');}
+        else if(st.hold){sum.textContent='Σ debit 1,250.00 ≠ Σ credit 0.00';}
+      },t)); t+=gap;
+    });
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){run(b.dataset.run)})});
+  if(!reduce) run('pay');
+})();
+// diagram follows the guarantee you are reading
+(function(){
+  var list=document.querySelector('.guarantees'), dg=document.querySelector('.diagram'); if(!list||!dg||!('IntersectionObserver' in window)) return;
+  if(matchMedia('(max-width:960px)').matches) return;
+  var items=list.querySelectorAll('li[data-nodes]'), dot=document.getElementById('dot');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, anim=null;
+  list.classList.add('track');
+  function focus(li){
+    items.forEach(function(x){x.classList.toggle('on',x===li)});
+    dg.classList.add('focus');
+    dg.querySelectorAll('[data-node],[data-edge]').forEach(function(e){e.classList.remove('on')});
+    li.dataset.nodes.split(' ').forEach(function(n){var e=dg.querySelector('[data-node="'+n+'"]');if(e)e.classList.add('on')});
+    var edges=li.dataset.path.split(' ').map(function(n){return dg.querySelector('[data-edge="'+n+'"]')}).filter(Boolean);
+    edges.forEach(function(e){e.classList.add('on')});
+    if(anim) cancelAnimationFrame(anim);
+    if(reduce||!edges.length){dot.setAttribute('opacity',0);return;}
+    var lens=edges.map(function(e){return e.getTotalLength()}), total=lens.reduce(function(a,b){return a+b},0), t0=null;
+    dot.setAttribute('opacity',1);
+    (function step(ts){ if(!t0)t0=ts; var d=((ts-t0)/1600%1)*total, i=0; while(d>lens[i]&&i<lens.length-1){d-=lens[i];i++;}
+      var p=edges[i].getPointAtLength(Math.min(d,lens[i])); dot.setAttribute('cx',p.x); dot.setAttribute('cy',p.y); anim=requestAnimationFrame(step); })(performance.now());
+  }
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)focus(e.target)})},{rootMargin:'-45% 0px -45% 0px'});
+  items.forEach(function(li){io.observe(li)});
 })();
 </script>
 </body>
